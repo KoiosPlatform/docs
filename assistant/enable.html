@@ -1,0 +1,374 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enable Koios Assistant &ndash; Koios Automation Platform</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=41de9001" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/ansible.css?v=5657ca2d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/rtd-ethical-ads.css?v=289b023e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/dark.css?v=82723a23" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/pygments-dark.css?v=027e451e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/koios.css?v=808fdb03" />
+
+  
+    <link rel="shortcut icon" href="../_static/images/koios-favicon.svg"/>
+    <link rel="canonical" href="https://docs.koioss.com/assistant/enable.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=2d018451"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=b8bcef97"></script>
+      <script src="../_static/js/theme-toggle.js?v=59cbb094"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Use Koios Assistant" href="use.html" />
+    <link rel="prev" title="Koios Assistant" href="index.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+
+
+<script>
+  (function () {
+    var stored = null;
+    try {
+      stored = localStorage.getItem('koios-docs-theme');
+    } catch (e) {}
+    // Without a stored choice, follow the system preference (dark when it cannot be read).
+    var light = false;
+    try { light = window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', stored || (light ? 'light' : 'dark'));
+  })();
+</script>
+
+
+
+
+</head>
+
+<body class="wy-body-for-nav"><!-- extra body elements for Ansible beyond RTD Sphinx Theme -->
+
+<div class="DocSite-globalNav ansibleNav">
+  <ul>
+    <li><a href="#" class="asc-theme-toggle" title="Switch theme" aria-label="Switch theme"><svg viewBox="0 0 512 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M256 160c-52.9 0-96 43.1-96 96s43.1 96 96 96 96-43.1 96-96-43.1-96-96-96zm246.4 80.5l-94.7-47.3 33.5-100.4c4.5-13.6-8.4-26.5-21.9-21.9l-100.4 33.5-47.4-94.8c-6.4-12.8-24.6-12.8-31 0l-47.3 94.7L92.7 70.8c-13.6-4.5-26.5 8.4-21.9 21.9l33.5 100.4-94.7 47.4c-12.8 6.4-12.8 24.6 0 31l94.7 47.3-33.5 100.5c-4.5 13.6 8.4 26.5 21.9 21.9l100.4-33.5 47.3 94.7c6.4 12.8 24.6 12.8 31 0l47.3-94.7 100.4 33.5c13.6 4.5 26.5-8.4 21.9-21.9l-33.5-100.4 94.7-47.3c13-6.5 13-24.7.2-31.1zm-155.9 106c-49.9 49.9-131.1 49.9-181 0-49.9-49.9-49.9-131.1 0-181 49.9-49.9 131.1-49.9 181 0 49.9 49.9 49.9 131.1 0 181z"/></svg></a></li>
+  </ul>
+</div>
+
+<a class="DocSite-nav" href="/" style="padding-bottom: 30px;">
+
+  <img class="DocSiteNav-logo"
+    src="../_static/images/koios-mark-white.svg"
+    alt="Koios">
+  <div class="DocSiteNav-title">Koios Automation Platform</div>
+</a>
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Koios Automation Platform
+          </a><!--- Based on https://github.com/rtfd/sphinx_rtd_theme/pull/438/files -->
+
+<div class="version">
+  
+    
+  
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label class="sr-only" for="q">Search docs:</label>
+    <input type="text" class="st-default-search-input" id="q" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/index.html">Koios Automation Platform Quick Start</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Install and upgrade</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../upgrade_migration/index.html">Upgrades and Migrations</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configure the platform</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configure/index.html">Configure the platform</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Koios Assistant</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Koios Assistant</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Enable Koios Assistant</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#before-you-start">Before you start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#create-the-model-secret">Create the model Secret</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#openshift-platform">OpenShift platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#kubernetes-platform">Kubernetes platform</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#verify">Verify</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="use.html">Use Koios Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcp.html">Connect external MCP clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operate.html">Operate the assistant</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Access management</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../access/index.html">Authentication and access</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation execution</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../userguide/index.html">Automating with Koios Automation Platform</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../eda/index.html">Event-Driven Ansible</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation content</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hub/index.html">Automation hub</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Operate</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../operate/index.html">Operate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../administration/index.html">Administering Koios Automation Platform Deployments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration as code and API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configure/casc.html">Configuration as code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rest_api/index.html">automation controller API Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/releases.html">Releases</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Koios Automation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Koios Assistant</a></li>
+      <li class="breadcrumb-item active">Enable Koios Assistant</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+
+  
+           <div itemprop="articleBody">
+             
+  <section id="enable-koios-assistant">
+<h1>Enable Koios Assistant<a class="headerlink" href="#enable-koios-assistant" title="Link to this heading"></a></h1>
+<section id="before-you-start">
+<h2>Before you start<a class="headerlink" href="#before-you-start" title="Link to this heading"></a></h2>
+<p>Install the operators from the 2026.12.0 release or later, including <code class="docutils literal notranslate"><span class="pre">koios-assistant-operator</span></code>.
+For OLM upgrades from <code class="docutils literal notranslate"><span class="pre">stable-2026.11</span></code>, select <code class="docutils literal notranslate"><span class="pre">stable-2026.12</span></code> (or the corresponding
+<code class="docutils literal notranslate"><span class="pre">-cluster-scoped</span></code> channel) on the existing Subscription, keeping its namespace and installation
+mode. Updating the catalog alone does not change an existing Subscription’s channel. Review the
+InstallPlan before approving a manual upgrade. See <a class="reference internal" href="../install/index.html"><span class="std std-doc">Install and upgrade</span></a>.</p>
+<p>Provide a model endpoint reachable from the assistant pods. Supported provider identifiers are
+<code class="docutils literal notranslate"><span class="pre">openai_compatible</span></code>, <code class="docutils literal notranslate"><span class="pre">openai</span></code>, <code class="docutils literal notranslate"><span class="pre">azure_openai</span></code>, <code class="docutils literal notranslate"><span class="pre">rhoai_vllm</span></code> and <code class="docutils literal notranslate"><span class="pre">ollama</span></code>. The example below uses an
+OpenAI-compatible endpoint; use the model identifier and URL required by your provider. With <code class="docutils literal notranslate"><span class="pre">ollama</span></code>,
+Koios Assistant uses the OpenAI-compatible API of Ollama, not its native API: set <code class="docutils literal notranslate"><span class="pre">chatbot_url</span></code> to that
+endpoint, usually ending in <code class="docutils literal notranslate"><span class="pre">/v1</span></code>. Inference
+capacity is separate from the platform. Check both the model’s context capacity and its support
+for tool calling if platform queries or code tools will be enabled.</p>
+<p>Budget approximately <strong>11.5 GiB of additional memory requests</strong>, not measured consumption or
+production sizing: the estimate includes one API replica, one chatbot replica, four internal tool
+containers, the assistant operator and one external MCP replica. Allow extra capacity for rolling
+updates, extra replicas, the existing platform and model serving. Resource fields under
+<code class="docutils literal notranslate"><span class="pre">lightspeed.api</span></code>, <code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_api</span></code> and the per-tool settings are in the
+<a class="reference internal" href="../reference/koiosplatform.html"><span class="std std-doc">KoiosPlatform reference</span></a>.</p>
+<p>Use trusted TLS for the model and public platform endpoints. For a private CA, configure the
+platform’s <code class="docutils literal notranslate"><span class="pre">bundle_cacert_secret</span></code> with a <code class="docutils literal notranslate"><span class="pre">bundle-ca.crt</span></code> key; see
+<a class="reference internal" href="../configure/index.html#trusted-certificate-authorities"><span class="std std-ref">Trusted certificate authorities</span></a>. If your
+network requires a proxy, arrange pod connectivity and internal-address bypass with your cluster
+administrator. A public Ingress or Route does not by itself provide outbound model access.</p>
+</section>
+<section id="create-the-model-secret">
+<h2>Create the model Secret<a class="headerlink" href="#create-the-model-secret" title="Link to this heading"></a></h2>
+<p>Create it in the platform namespace. This illustrative YAML contains placeholders, not usable
+credentials; keep a populated file private and out of version control:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Secret</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-assistant-model</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Opaque</span>
+<span class="nt">stringData</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">chatbot_url</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://llm.example.com/v1</span>
+<span class="w">  </span><span class="nt">chatbot_model</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">your-model-id</span>
+<span class="w">  </span><span class="nt">chatbot_llm_provider_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openai_compatible</span>
+<span class="w">  </span><span class="nt">chatbot_token</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">REPLACE_WITH_PROVIDER_TOKEN</span>
+</pre></div>
+</div>
+<p>Apply your private file with <code class="docutils literal notranslate"><span class="pre">kubectl</span> <span class="pre">apply</span> <span class="pre">-f</span> <span class="pre">assistant-model.yaml</span></code>. Alternatively, create the
+Secret from a token file so the token is not placed in shell history or command arguments:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>create<span class="w"> </span>secret<span class="w"> </span>generic<span class="w"> </span>koios-assistant-model<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">chatbot_url</span><span class="o">=</span>https://llm.example.com/v1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">chatbot_model</span><span class="o">=</span>your-model-id<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-literal<span class="o">=</span><span class="nv">chatbot_llm_provider_type</span><span class="o">=</span>openai_compatible<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--from-file<span class="o">=</span><span class="nv">chatbot_token</span><span class="o">=</span>/secure/path/model-token
+</pre></div>
+</div>
+<p>The token file must contain only the token, without a trailing newline. Do not print it or commit
+it. For Azure OpenAI, the model Secret also supports <code class="docutils literal notranslate"><span class="pre">chatbot_api_version</span></code> and
+<code class="docutils literal notranslate"><span class="pre">chatbot_azure_deployment</span></code>; use your provider’s API version and deployment identifier.</p>
+</section>
+<section id="openshift-platform">
+<h2>OpenShift platform<a class="headerlink" href="#openshift-platform" title="Link to this heading"></a></h2>
+<p>The following complete resource enables Assistant, code generation and the optional read-only
+external MCP server. Save it as <code class="docutils literal notranslate"><span class="pre">koiosplatform.yaml</span></code>. The namespace and <code class="docutils literal notranslate"><span class="pre">koios-ghcr-pull</span></code> must
+already exist. OpenShift creates separate Routes for the gateway and MCP server.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.koioss.com/v1alpha1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KoiosPlatform</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">image_pull_secrets</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-ghcr-pull</span>
+<span class="w">  </span><span class="nt">lightspeed</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">disabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">chatbot_config_secret_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-assistant-model</span>
+<span class="w">    </span><span class="nt">code_enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">chat_tools</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform</span>
+<span class="w">  </span><span class="nt">mcp</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">disabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">allow_write_operations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>koiosplatform.yaml
+oc<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Successful<span class="w"> </span>koiosplatform/koios<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>--timeout<span class="o">=</span>30m
+</pre></div>
+</div>
+<p>Set <code class="docutils literal notranslate"><span class="pre">mcp.disabled:</span> <span class="pre">true</span></code> if you need only the UI assistant. Set <code class="docutils literal notranslate"><span class="pre">code_enabled:</span> <span class="pre">false</span></code> to disable
+code generation and explanation. To prevent platform queries and send only documentation to the
+model, set <code class="docutils literal notranslate"><span class="pre">lightspeed.chat_tools.mode:</span> <span class="pre">disabled</span></code>. The <code class="docutils literal notranslate"><span class="pre">custom</span></code> mode reads optional tool URLs
+(<code class="docutils literal notranslate"><span class="pre">aap_gateway_url</span></code>, <code class="docutils literal notranslate"><span class="pre">aap_controller_url</span></code>, <code class="docutils literal notranslate"><span class="pre">aap_eda_url</span></code>, <code class="docutils literal notranslate"><span class="pre">aap_hub_url</span></code>) from the user’s model/chat
+configuration Secret; <code class="docutils literal notranslate"><span class="pre">aap_controller_url</span></code> requires <code class="docutils literal notranslate"><span class="pre">aap_gateway_url</span></code>, otherwise the reconciliation fails.
+Advanced configuration belongs in YAML. In <code class="docutils literal notranslate"><span class="pre">platform</span></code> mode the operator
+manages a separate tools Secret and does not overwrite the user’s Secret.</p>
+</section>
+<section id="kubernetes-platform">
+<h2>Kubernetes platform<a class="headerlink" href="#kubernetes-platform" title="Link to this heading"></a></h2>
+<p>Create <code class="docutils literal notranslate"><span class="pre">koios-tls</span></code> and <code class="docutils literal notranslate"><span class="pre">koios-mcp-tls</span></code> as TLS Secrets in <code class="docutils literal notranslate"><span class="pre">koios</span></code>. This complete variant exposes both
+services. Replace the MCP Ingress controller selectors with the actual namespace and pod labels
+of your controller; these example labels select ingress-nginx, not every Kubernetes installation.
+Without ReadWriteMany storage, also adapt automation hub storage as described under
+<a class="reference internal" href="../configure/index.html#automation-hub-storage"><span class="std std-ref">Configure the platform</span></a>.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.koioss.com/v1alpha1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KoiosPlatform</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">image_pull_secrets</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-ghcr-pull</span>
+<span class="w">  </span><span class="nt">ingress_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
+<span class="w">  </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios.example.com</span>
+<span class="w">  </span><span class="nt">ingress_tls_secret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-tls</span>
+<span class="w">  </span><span class="nt">lightspeed</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">disabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">chatbot_config_secret_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-assistant-model</span>
+<span class="w">    </span><span class="nt">code_enabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">    </span><span class="nt">chat_tools</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform</span>
+<span class="w">  </span><span class="nt">mcp</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">disabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">allow_write_operations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">    </span><span class="nt">ingress_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
+<span class="w">    </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mcp.koios.example.com</span>
+<span class="w">    </span><span class="nt">ingress_tls_secret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-mcp-tls</span>
+<span class="w">    </span><span class="nt">ingress_controller_namespace_selector</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">kubernetes.io/metadata.name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ingress-nginx</span>
+<span class="w">    </span><span class="nt">ingress_controller_pod_selector</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">matchLabels</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">app.kubernetes.io/name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ingress-nginx</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>koiosplatform.yaml
+kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Successful<span class="w"> </span>koiosplatform/koios<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>--timeout<span class="o">=</span>30m
+</pre></div>
+</div>
+<p>For an existing platform, merge these settings with its current resource. Do not replace unrelated
+storage, database or component configuration with an example. The installer also provides
+<code class="docutils literal notranslate"><span class="pre">kustomize/platform/examples/assistant</span></code> and <code class="docutils literal notranslate"><span class="pre">common/secrets/assistant-model.example.yaml</span></code>.</p>
+</section>
+<section id="verify">
+<h2>Verify<a class="headerlink" href="#verify" title="Link to this heading"></a></h2>
+<p>Check conditions and addresses without displaying Secrets:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>get<span class="w"> </span>koiosplatform<span class="w"> </span>koios<span class="w"> </span>-n<span class="w"> </span>koios
+kubectl<span class="w"> </span>get<span class="w"> </span>koiosplatform<span class="w"> </span>koios<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.conditions}'</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>koiosplatform<span class="w"> </span>koios<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.URL}'</span>
+kubectl<span class="w"> </span>get<span class="w"> </span>koiosplatform<span class="w"> </span>koios<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>-o<span class="w"> </span><span class="nv">jsonpath</span><span class="o">=</span><span class="s1">'{.status.mcpURL}'</span>
+</pre></div>
+</div>
+<p>Sign in and open Koios Assistant. Ask a documentation question first, then a platform question
+about a resource you can access. If reconciliation fails, inspect conditions and operator logs
+without dumping Secret values; see <a class="reference internal" href="operate.html"><span class="std std-doc">Operate the assistant</span></a>.</p>
+<p><img alt="Koios Assistant opened from the platform header, with the privacy notice" src="../_images/assistant-open.png" /></p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          
+
+<footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Koios Assistant" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="use.html" class="btn btn-neutral float-right" title="Use Koios Assistant" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Koios Solutions. Portions 2026, Red Hat, Inc. and 2026, CtrlIQ, Inc..</p>
+  </div>
+
+  
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script><!-- extra footer elements for Ansible beyond RTD Sphinx Theme -->
+
+<p class="koios-legal">Licensed under the <a href="../LICENSE.txt">Apache License 2.0</a>; see the <a href="../NOTICE.txt">NOTICE</a> for the origin of this documentation.</p>
+
+</body>
+</html>

@@ -31,6 +31,11 @@
   <url><loc>https://docs.koioss.com/administration/tipsandtricks.html</loc></url>
   <url><loc>https://docs.koioss.com/administration/topology_viewer.html</loc></url>
   <url><loc>https://docs.koioss.com/administration/troubleshooting.html</loc></url>
+  <url><loc>https://docs.koioss.com/assistant/enable.html</loc></url>
+  <url><loc>https://docs.koioss.com/assistant/index.html</loc></url>
+  <url><loc>https://docs.koioss.com/assistant/mcp.html</loc></url>
+  <url><loc>https://docs.koioss.com/assistant/operate.html</loc></url>
+  <url><loc>https://docs.koioss.com/assistant/use.html</loc></url>
   <url><loc>https://docs.koioss.com/common/execution_environs.html</loc></url>
   <url><loc>https://docs.koioss.com/common/get-creds-from-service-account.html</loc></url>
   <url><loc>https://docs.koioss.com/common/isolation_variables.html</loc></url>
@@ -93,6 +98,7 @@
   <url><loc>https://docs.koioss.com/reference/release-notes/2026.11.7.html</loc></url>
   <url><loc>https://docs.koioss.com/reference/release-notes/2026.11.8.html</loc></url>
   <url><loc>https://docs.koioss.com/reference/release-notes/2026.11.9.html</loc></url>
+  <url><loc>https://docs.koioss.com/reference/release-notes/2026.12.0.html</loc></url>
   <url><loc>https://docs.koioss.com/reference/releases.html</loc></url>
   <url><loc>https://docs.koioss.com/rest_api/access_resources.html</loc></url>
   <url><loc>https://docs.koioss.com/rest_api/api_ref.html</loc></url>

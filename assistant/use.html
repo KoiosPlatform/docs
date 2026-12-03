@@ -1,0 +1,267 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use Koios Assistant &ndash; Koios Automation Platform</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=41de9001" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/ansible.css?v=5657ca2d" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/rtd-ethical-ads.css?v=289b023e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/dark.css?v=82723a23" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/pygments-dark.css?v=027e451e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/koios.css?v=808fdb03" />
+
+  
+    <link rel="shortcut icon" href="../_static/images/koios-favicon.svg"/>
+    <link rel="canonical" href="https://docs.koioss.com/assistant/use.html" />
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=2d018451"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=b8bcef97"></script>
+      <script src="../_static/js/theme-toggle.js?v=59cbb094"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Connect external MCP clients" href="mcp.html" />
+    <link rel="prev" title="Enable Koios Assistant" href="enable.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+
+
+<script>
+  (function () {
+    var stored = null;
+    try {
+      stored = localStorage.getItem('koios-docs-theme');
+    } catch (e) {}
+    // Without a stored choice, follow the system preference (dark when it cannot be read).
+    var light = false;
+    try { light = window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', stored || (light ? 'light' : 'dark'));
+  })();
+</script>
+
+
+
+
+</head>
+
+<body class="wy-body-for-nav"><!-- extra body elements for Ansible beyond RTD Sphinx Theme -->
+
+<div class="DocSite-globalNav ansibleNav">
+  <ul>
+    <li><a href="#" class="asc-theme-toggle" title="Switch theme" aria-label="Switch theme"><svg viewBox="0 0 512 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M256 160c-52.9 0-96 43.1-96 96s43.1 96 96 96 96-43.1 96-96-43.1-96-96-96zm246.4 80.5l-94.7-47.3 33.5-100.4c4.5-13.6-8.4-26.5-21.9-21.9l-100.4 33.5-47.4-94.8c-6.4-12.8-24.6-12.8-31 0l-47.3 94.7L92.7 70.8c-13.6-4.5-26.5 8.4-21.9 21.9l33.5 100.4-94.7 47.4c-12.8 6.4-12.8 24.6 0 31l94.7 47.3-33.5 100.5c-4.5 13.6 8.4 26.5 21.9 21.9l100.4-33.5 47.3 94.7c6.4 12.8 24.6 12.8 31 0l47.3-94.7 100.4 33.5c13.6 4.5 26.5-8.4 21.9-21.9l-33.5-100.4 94.7-47.3c13-6.5 13-24.7.2-31.1zm-155.9 106c-49.9 49.9-131.1 49.9-181 0-49.9-49.9-49.9-131.1 0-181 49.9-49.9 131.1-49.9 181 0 49.9 49.9 49.9 131.1 0 181z"/></svg></a></li>
+  </ul>
+</div>
+
+<a class="DocSite-nav" href="/" style="padding-bottom: 30px;">
+
+  <img class="DocSiteNav-logo"
+    src="../_static/images/koios-mark-white.svg"
+    alt="Koios">
+  <div class="DocSiteNav-title">Koios Automation Platform</div>
+</a>
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Koios Automation Platform
+          </a><!--- Based on https://github.com/rtfd/sphinx_rtd_theme/pull/438/files -->
+
+<div class="version">
+  
+    
+  
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <label class="sr-only" for="q">Search docs:</label>
+    <input type="text" class="st-default-search-input" id="q" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart/index.html">Koios Automation Platform Quick Start</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Install and upgrade</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../install/index.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../upgrade_migration/index.html">Upgrades and Migrations</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configure the platform</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configure/index.html">Configure the platform</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Koios Assistant</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Koios Assistant</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="enable.html">Enable Koios Assistant</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Use Koios Assistant</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#platform-queries-and-permissions">Platform queries and permissions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#generate-and-explain-automation">Generate and explain automation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#limits-and-interrupted-responses">Limits and interrupted responses</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#privacy">Privacy</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcp.html">Connect external MCP clients</a></li>
+<li class="toctree-l2"><a class="reference internal" href="operate.html">Operate the assistant</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Access management</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../access/index.html">Authentication and access</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation execution</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../userguide/index.html">Automating with Koios Automation Platform</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../eda/index.html">Event-Driven Ansible</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation content</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../hub/index.html">Automation hub</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Operate</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../operate/index.html">Operate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../administration/index.html">Administering Koios Automation Platform Deployments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration as code and API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../configure/casc.html">Configuration as code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rest_api/index.html">automation controller API Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/releases.html">Releases</a></li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Koios Automation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Koios Assistant</a></li>
+      <li class="breadcrumb-item active">Use Koios Assistant</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+
+  
+           <div itemprop="articleBody">
+             
+  <section id="use-koios-assistant">
+<h1>Use Koios Assistant<a class="headerlink" href="#use-koios-assistant" title="Link to this heading"></a></h1>
+<p>Sign in to Koios Automation Platform and open Koios Assistant with the chat icon in the platform header. Read the
+privacy notice before submitting a question. Ask about documentation, or request current platform
+information when platform tools are enabled. You can ask in natural language, for example
+“Why did job 42 fail?” or “Which collections can I access in automation hub?”</p>
+<p><img alt="A documentation question answered by Koios Assistant" src="../_images/assistant-docs-answer.png" /></p>
+<section id="platform-queries-and-permissions">
+<h2>Platform queries and permissions<a class="headerlink" href="#platform-queries-and-permissions" title="Link to this heading"></a></h2>
+<p>Tools use your identity and permissions. They can retrieve controller, EDA and hub data you can
+access; a failed authorization does not grant access through the assistant. The chat’s internal
+tools stay read-only even if external MCP clients are configured differently. The administrator
+can select documentation-only chat with <code class="docutils literal notranslate"><span class="pre">lightspeed.chat_tools.mode:</span> <span class="pre">disabled</span></code>.</p>
+<p>Check the scope of an answer. For example, collections can live in more than one hub repository;
+an empty result from one repository is not a complete platform inventory. Follow source references
+and verify claims against the UI or API. References and answers can be irrelevant or incomplete.</p>
+<p><img alt="A platform question answered with the job templates the user can run" src="../_images/assistant-platform-query.png" /></p>
+</section>
+<section id="generate-and-explain-automation">
+<h2>Generate and explain automation<a class="headerlink" href="#generate-and-explain-automation" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">lightspeed.code_enabled:</span> <span class="pre">true</span></code>, ask for a playbook or role, or supply automation to explain.
+Generation does not run the automation or launch a job. Generated playbooks and role tasks go
+through syntax checks and offline linting; remaining findings are returned as warnings.</p>
+<p>If a response includes <code class="docutils literal notranslate"><span class="pre">koios:lint-not-run</span></code>, lint did not complete successfully, could not run or
+exceeded its budget. Do not treat the code as validated. Syntax and lint checks do not prove that
+code is correct, secure or suitable for your hosts. Review credentials, privileges, commands and
+failure handling, then test in an appropriate environment before running it.</p>
+<p><img alt="A playbook generated by Koios Assistant" src="../_images/assistant-generate-playbook.png" /></p>
+</section>
+<section id="limits-and-interrupted-responses">
+<h2>Limits and interrupted responses<a class="headerlink" href="#limits-and-interrupted-responses" title="Link to this heading"></a></h2>
+<p>The default quota is <strong>10 chat requests per minute per authenticated user</strong>, shared by streaming
+and non-streaming chat. The API setting <code class="docutils literal notranslate"><span class="pre">CHAT_RATE_THROTTLE</span></code> controls that rate. This is a per-user
+quota, not an overall model capacity or concurrency guarantee. Wait before retrying a rate-limited
+request.</p>
+<p>The progress indicator remains active while a response is in progress. Use <strong>Stop</strong> to cancel.
+An interrupted stream keeps partial text and is not automatically resubmitted. An output-limit
+notice means the response is incomplete. If the model’s context limit is reached, reduce the
+request or start a new conversation. Retrying manually sends another request.</p>
+</section>
+<section id="privacy">
+<h2>Privacy<a class="headerlink" href="#privacy" title="Link to this heading"></a></h2>
+<p>Do not include personal or business-sensitive information. Your question, retrieved documentation
+and platform data returned by authorized tools are sent to the model configured by your platform
+administrator. Review that provider’s data handling and retention policy. Platform permissions
+limit retrieval; they do not prevent retrieved data from being sent to the model.</p>
+<p>Conversation history is ephemeral; see <a class="reference internal" href="operate.html"><span class="std std-doc">Operate the assistant</span></a> before relying on it.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          
+
+<footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="enable.html" class="btn btn-neutral float-left" title="Enable Koios Assistant" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mcp.html" class="btn btn-neutral float-right" title="Connect external MCP clients" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Koios Solutions. Portions 2026, Red Hat, Inc. and 2026, CtrlIQ, Inc..</p>
+  </div>
+
+  
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script><!-- extra footer elements for Ansible beyond RTD Sphinx Theme -->
+
+<p class="koios-legal">Licensed under the <a href="../LICENSE.txt">Apache License 2.0</a>; see the <a href="../NOTICE.txt">NOTICE</a> for the origin of this documentation.</p>
+
+</body>
+</html>

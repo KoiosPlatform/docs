@@ -116,6 +116,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../configure/index.html">Configure the platform</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Koios Assistant</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../assistant/index.html">Koios Assistant</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Access management</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../access/index.html">Authentication and access</a></li>
@@ -201,13 +205,37 @@ channel of the release. The operators are ready when the ClusterServiceVersion
 </li>
 <li><p><strong>Platform.</strong> From the console (<strong>Installed Operators → Koios Automation Platform → Create
 KoiosPlatform</strong>), or as YAML:</p>
+<p>Create the <code class="docutils literal notranslate"><span class="pre">koios</span></code> namespace and the registry pull Secret first. Save this complete resource
+as <code class="docutils literal notranslate"><span class="pre">koiosplatform.yaml</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.koioss.com/v1alpha1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KoiosPlatform</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">image_pull_secrets</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-ghcr-pull</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oc<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>koiosplatform.yaml
+</pre></div>
+</div>
+<p>Alternatively, adapt and apply the installer example:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oc<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> </span>kustomize/platform/base
 </pre></div>
 </div>
+<p>See <a class="reference internal" href="../configure/index.html"><span class="std std-doc">Configure the platform</span></a> for external databases, Redis,
+storage and <a class="reference internal" href="../assistant/enable.html"><span class="std std-doc">Koios Assistant</span></a>.</p>
 <p>On OpenShift a Route is created by default. The form shows the common fields; advanced ones,
 such as per-component external databases, are set in YAML (<a class="reference internal" href="../configure/index.html"><span class="std std-doc">Configure</span></a>).</p>
 </li>
-<li><p><strong>Wait</strong> until the platform reports <code class="docutils literal notranslate"><span class="pre">Successful</span></code> (<a class="reference internal" href="first-login.html"><span class="std std-doc">First login</span></a>).</p></li>
+<li><p><strong>Wait</strong> for the <code class="docutils literal notranslate"><span class="pre">Successful</span></code> condition to become <code class="docutils literal notranslate"><span class="pre">True</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>oc<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Successful<span class="w"> </span>koiosplatform/koios<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>--timeout<span class="o">=</span>30m
+</pre></div>
+</div>
+<p>If the wait times out, inspect <code class="docutils literal notranslate"><span class="pre">status.conditions</span></code> and operator logs; see
+<a class="reference internal" href="../operate/health.html"><span class="std std-doc">Check platform health</span></a>. Then continue to <a class="reference internal" href="first-login.html"><span class="std std-doc">First login</span></a>.</p>
+</li>
 </ol>
 <p>Upgrades follow the channel: point the <code class="docutils literal notranslate"><span class="pre">CatalogSource</span></code> at the catalog of a newer release (apply
 <code class="docutils literal notranslate"><span class="pre">olm/openshift/&lt;scope&gt;</span></code> from its tag) and OLM upgrades the operators.</p>

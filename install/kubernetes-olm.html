@@ -116,6 +116,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../configure/index.html">Configure the platform</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Koios Assistant</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../assistant/index.html">Koios Assistant</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Access management</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../access/index.html">Authentication and access</a></li>
@@ -190,6 +194,8 @@ namespace and the cluster-scoped install in <code class="docutils literal notran
 common/pull-secrets.sh<span class="w"> </span>ghcr-auth.json<span class="w"> </span>koios<span class="w"> </span>koios<span class="w"> </span>olm<span class="w">        </span><span class="c1"># namespaced</span>
 </pre></div>
 </div>
+<p>The script creates <code class="docutils literal notranslate"><span class="pre">redhat-operators-pull-secret</span></code> in the operators namespace; all five operators, including the
+assistant operator, use it to pull their images. Use the installer of the current 2026.12.0 release.</p>
 </li>
 <li><p><strong>Catalog and operators:</strong></p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> </span>olm/kubernetes/cluster-scoped
@@ -206,11 +212,38 @@ catalog and the bundles. Wait for the ClusterServiceVersion to be <code class="d
 <li><p><strong>Platform.</strong> Kubernetes has no Routes: expose the platform with an Ingress (example
 <code class="docutils literal notranslate"><span class="pre">ingress</span></code>) or a Service type. Without a ReadWriteMany StorageClass, use the
 <code class="docutils literal notranslate"><span class="pre">single-node-storage</span></code> example for automation hub.</p>
+<p>Create the <code class="docutils literal notranslate"><span class="pre">koios</span></code> namespace and the registry pull Secret first. Save this complete resource
+as <code class="docutils literal notranslate"><span class="pre">koiosplatform.yaml</span></code>; create <code class="docutils literal notranslate"><span class="pre">koios-tls</span></code> with your certificate and key in the same namespace first:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">platform.koioss.com/v1alpha1</span>
+<span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">KoiosPlatform</span>
+<span class="nt">metadata</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios</span>
+<span class="nt">spec</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">image_pull_secrets</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-ghcr-pull</span>
+<span class="w">  </span><span class="nt">ingress_type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Ingress</span>
+<span class="w">  </span><span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios.example.com</span>
+<span class="w">  </span><span class="nt">ingress_tls_secret</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">koios-tls</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-f<span class="w"> </span>koiosplatform.yaml
+</pre></div>
+</div>
+<p>Alternatively, adapt and apply the installer example:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span>apply<span class="w"> </span>-k<span class="w"> </span>kustomize/platform/examples/ingress
 </pre></div>
 </div>
+<p>See <a class="reference internal" href="../configure/index.html"><span class="std std-doc">Configure the platform</span></a> for external databases, Redis,
+storage and <a class="reference internal" href="../assistant/enable.html"><span class="std std-doc">Koios Assistant</span></a>.</p>
 </li>
-<li><p><strong>Wait</strong> until the platform reports <code class="docutils literal notranslate"><span class="pre">Successful</span></code> (<a class="reference internal" href="first-login.html"><span class="std std-doc">First login</span></a>).</p></li>
+<li><p><strong>Wait</strong> for the <code class="docutils literal notranslate"><span class="pre">Successful</span></code> condition to become <code class="docutils literal notranslate"><span class="pre">True</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>kubectl<span class="w"> </span><span class="nb">wait</span><span class="w"> </span>--for<span class="o">=</span><span class="nv">condition</span><span class="o">=</span>Successful<span class="w"> </span>koiosplatform/koios<span class="w"> </span>-n<span class="w"> </span>koios<span class="w"> </span>--timeout<span class="o">=</span>30m
+</pre></div>
+</div>
+<p>If the wait times out, inspect <code class="docutils literal notranslate"><span class="pre">status.conditions</span></code> and operator logs; see
+<a class="reference internal" href="../operate/health.html"><span class="std std-doc">Check platform health</span></a>. Then continue to <a class="reference internal" href="first-login.html"><span class="std std-doc">First login</span></a>.</p>
+</li>
 </ol>
 </section>
 

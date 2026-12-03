@@ -106,6 +106,10 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../configure/index.html">Configure the platform</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Koios Assistant</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../assistant/index.html">Koios Assistant</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Access management</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../access/index.html">Authentication and access</a></li>
@@ -655,539 +659,1078 @@
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hostname</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gateway_timeouts</span></code></p></td>
+<td><p>array of object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Declared request timeout bounds for gateway routes, in seconds. Used to size the external OpenShift Route timeout without overriding a user Route annotation. Configure the routes through the gateway API.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hostname</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Hostname</p></td>
 <td><p>Public hostname of the platform (Ingress, LoadBalancer or external proxy).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hub</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hub</span></code></p></td>
 <td><p>object (open)</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Hub</p></td>
 <td><p>Galaxy spec fields (galaxy.ansible.com/v1beta1, galaxy-operator) for the child Hub. Enabled unless disabled=true (the CR is kept and its gateway registration removed); name selects the Galaxy (an existing one is adopted). With an external database: database_secret. The fields the platform requires win (shared database, ingress_type none, gateway pulp_settings).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hub.database_secret</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hub.database_secret</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>External database Secret of the automation hub (host, port, database, username, password, type=unmanaged; optional sslmode).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hub.disabled</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hub.disabled</span></code></p></td>
 <td><p>boolean</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hub.name</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">hub.name</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">idle_aap</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">idle_aap</span></code></p></td>
 <td><p>boolean</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Idle Koios Automation Platform</p></td>
-<td><p>Scale down the platform to put it into idle mode: gateway, Redis and, unless database.idle_disabled, the managed PostgreSQL to 0 and controller, EDA and Hub with idle_deployment. Data is kept; set false to resume.</p></td>
+<td><p>Scale down the platform to put it into idle mode: gateway, Redis and, unless database.idle_disabled, the managed PostgreSQL to 0 and controller, EDA, Hub and the assistant with idle_deployment. Data is kept; set false to resume.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Gateway Image</p></td>
 <td><p>Gateway container image</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image_proxy</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image_proxy</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Gateway Proxy Image</p></td>
 <td><p>Gateway Proxy container image</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image_proxy_version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image_proxy_version</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Gateway Proxy Image Version</p></td>
 <td><p>Gateway Proxy container image version (tag)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image_pull_policy</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image_pull_policy</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Always</span></code>, <code class="docutils literal notranslate"><span class="pre">always</span></code>, <code class="docutils literal notranslate"><span class="pre">Never</span></code>, <code class="docutils literal notranslate"><span class="pre">never</span></code>, <code class="docutils literal notranslate"><span class="pre">IfNotPresent</span></code>, <code class="docutils literal notranslate"><span class="pre">ifnotpresent</span></code></p></td>
 <td><p></p></td>
 <td><p>advanced: Image Pull Policy</p></td>
 <td><p>The image pull policy</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image_pull_secrets</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image_pull_secrets</span></code></p></td>
 <td><p>array of string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Image Pull Secrets</p></td>
 <td><p>Existing image pull Secrets; propagated to every component, including job pods.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image_version</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image_version</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Gateway Image Version</p></td>
 <td><p>Gateway container image version (tag)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress</span></code></p></td>
 <td><p>object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Deprecated ingress settings</p></td>
 <td><p><strong>Deprecated.</strong> use ingress_type, service_type, hostname, ingress_class_name and ingress_tls_secret, as in AnsibleAutomationPlatform. Accepted as an alias; values that contradict the new fields fail the reconciliation.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.hostname</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.hostname</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.ingress_class</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.ingress_class</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.tls_secret</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.tls_secret</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.type</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress.type</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">ingress</span></code>, <code class="docutils literal notranslate"><span class="pre">loadbalancer</span></code></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_annotations</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_annotations</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Ingress annotations</p></td>
 <td><p>Ingress annotations (YAML block of key: value).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_api_version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_api_version</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Ingress API Version</p></td>
 <td><p>Ingress API version (networking.k8s.io/v1).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_class_name</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_class_name</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Ingress Class Name</p></td>
 <td><p>IngressClass; empty uses the cluster default.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_path</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_path</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Ingress Path</p></td>
 <td><p>Ingress path (/).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_path_type</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_path_type</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Ingress Path Type</p></td>
 <td><p>Ingress pathType (Prefix).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_tls_secret</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_tls_secret</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Ingress TLS secret</p></td>
 <td><p>Ingress TLS Secret (provided by the user; never managed by the operator).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_type</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ingress_type</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">none</span></code>, <code class="docutils literal notranslate"><span class="pre">Ingress</span></code>, <code class="docutils literal notranslate"><span class="pre">ingress</span></code>, <code class="docutils literal notranslate"><span class="pre">Route</span></code>, <code class="docutils literal notranslate"><span class="pre">route</span></code></p></td>
 <td><p></p></td>
 <td><p>form: Ingress type</p></td>
 <td><p>Ingress type: none, Ingress or Route. Defaults to Route on OpenShift and none on Kubernetes.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loadbalancer_port</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{'disabled':</span> <span class="pre">True}</span></code></p></td>
+<td><p>form: Koios Assistant</p></td>
+<td><p>Koios Assistant configuration. Disabled by default. Advanced component settings are configured in YAML.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.api</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.api.replicas</span></code></p></td>
 <td><p>integer</p></td>
 <td><p></p></td>
-<td><p></p></td>
-<td><p>advanced: LoadBalancer Port</p></td>
-<td><p>Additional LoadBalancer port (80 by default; port 80 is always published).</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>form: Assistant API Replicas</p></td>
+<td><p>The number of replicas. Default: 1</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loadbalancer_protocol</span></code></p></td>
-<td><p>string</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">http</span></code>, <code class="docutils literal notranslate"><span class="pre">https</span></code></p></td>
-<td><p></p></td>
-<td><p>advanced: LoadBalancer Protocol</p></td>
-<td><p>LoadBalancer protocol (http by default).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">no_log</span></code></p></td>
-<td><p>boolean</p></td>
-<td><p></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>advanced: No Log Configuration</p></td>
-<td><p>Hide sensitive values in the operator log; only disable for debugging.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nodeport_port</span></code></p></td>
-<td><p>integer</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>advanced: NodePort Port</p></td>
-<td><p>Fixed nodePort with service_type NodePort.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">postgres_image</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>hidden: PostgreSQL Image</p></td>
-<td><p>Registry path to the PostgreSQL container to use</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">postgres_image_version</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>hidden: PostgreSQL Image Version</p></td>
-<td><p>PostgreSQL container image version to use</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.api.resource_requirements</span></code></p></td>
 <td><p>object</p></td>
 <td><p></p></td>
 <td><p></p></td>
-<td><p></p></td>
-<td><p>Gateway proxy (Envoy) container.</p></td>
+<td><p>form: Assistant API Resources</p></td>
+<td><p>Resource requirements for the container.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.concurrency</span></code></p></td>
-<td><p>integer</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>Number of Envoy worker threads. 0 means one per CPU core (Envoy default). Set this to limit worker threads on high-core-count nodes.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements</span></code></p></td>
-<td><p>object</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>Resource requirements for the gateway proxy container.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits</span></code></p></td>
-<td><p>object</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits.cpu</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits.memory</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits.storage</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests</span></code></p></td>
-<td><p>object</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests.cpu</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests.memory</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests.storage</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.security_context</span></code></p></td>
-<td><p>object (open)</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>Settings to apply to the securityContext field of the proxy container.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">public_base_url</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>hidden: Public Base URL for Koios Automation Platform</p></td>
-<td><p>Public base URL of the platform (the edge: Route, Ingress or LoadBalancer).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis</span></code></p></td>
-<td><p>object</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>advanced: Redis deployment configuration</p></td>
-<td><p>Shared Redis with one ACL user per component.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.eda_redis_secret</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>hidden: External EDA redis configuration secret (Deprecated)</p></td>
-<td><p><strong>Deprecated.</strong> This field is ignored. Redis is no longer used by EDA. EDA now uses dispatcherd (backed by PostgreSQL). It will be removed in a future apiVersion.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.image</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>hidden: Deprecated Redis Image</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.image_version</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>hidden: Deprecated Redis Image Version</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.mode</span></code></p></td>
-<td><p>string</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">standalone</span></code></p></td>
-<td><p></p></td>
-<td><p>hidden: Deprecated Redis Mode</p></td>
-<td><p></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.node_selector</span></code></p></td>
-<td><p>object</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>advanced: Node Selector</p></td>
-<td><p>NodeSelector for the Redis pods.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.redis_secret</span></code></p></td>
-<td><p>string</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>advanced: External redis configuration secret</p></td>
-<td><p>Secret of your own external Redis for the gateway: host, port, password and optional username, redis_tls (true/false), redis_ssl_cert_reqs (none, optional, required) and redis_mode (standalone or cluster). The operator then does not deploy Redis. With TLS, trust a private CA with bundle_cacert_secret.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.replicas</span></code></p></td>
-<td><p>integer</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>form: Replicas</p></td>
-<td><p>Defines Redis Deployment replicas</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements</span></code></p></td>
-<td><p>object</p></td>
-<td><p></p></td>
-<td><p></p></td>
-<td><p>advanced: Redis deployment resource requirements</p></td>
-<td><p>Resource requirements for the Redis container</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements.claims</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.api.resource_requirements.claims</span></code></p></td>
 <td><p>array of object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.   This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.   This field is immutable.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements.limits</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.api.resource_requirements.limits</span></code></p></td>
 <td><p>object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements.requests</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.api.resource_requirements.requests</span></code></p></td>
 <td><p>object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.security_context</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.auth_config_secret_name</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Secret where the authentication configuration can be found</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.bundle_cacert_secret</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Secret where the trusted Certificate Authority Bundle is stored</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chat_tools</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{'mode':</span> <span class="pre">'platform'}</span></code></p></td>
+<td><p></p></td>
+<td><p>Chat tools send platform data to the configured model with the asking user’s permissions. Disable for documentation RAG only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chat_tools.mode</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">platform</span></code>, <code class="docutils literal notranslate"><span class="pre">custom</span></code>, <code class="docutils literal notranslate"><span class="pre">disabled</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">platform</span></code></p></td>
+<td><p>form: Assistant Chat Tools</p></td>
+<td><p>Platform manages tool URLs; custom reads user Secret URLs; disabled keeps only documentation RAG.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_api</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_api.replicas</span></code></p></td>
+<td><p>integer</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+<td><p>form: Assistant Chat Replicas</p></td>
+<td><p>The number of replicas. Default: 1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_api.resource_requirements</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>form: Assistant Chat Resources</p></td>
+<td><p>Resource requirements for the container.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_api.resource_requirements.claims</span></code></p></td>
+<td><p>array of object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.   This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.   This field is immutable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_api.resource_requirements.limits</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_api.resource_requirements.requests</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_config_secret_name</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>form: Model Configuration Secret</p></td>
+<td><p>Existing model Secret with chatbot_model, chatbot_url, chatbot_llm_provider_type and chatbot_token.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Registry path to Chatbot API container image to use</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chatbot API container image tag or version to use</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_controller</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_controller.resource_requirements</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_controller.resource_requirements.limits</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_controller.resource_requirements.requests</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_controller_image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image repository.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_controller_image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image tag or digest.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_eda</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_eda.resource_requirements</span></code></p></td>
+<td><p>object (open)</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_eda_image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image repository.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_eda_image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image tag or digest.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_hub</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_hub.resource_requirements</span></code></p></td>
+<td><p>object (open)</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_hub_image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image repository.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_hub_image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image tag or digest.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_lightspeed</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_lightspeed.resource_requirements</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_lightspeed.resource_requirements.limits</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_lightspeed.resource_requirements.requests</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_lightspeed_image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image repository.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_mcp_lightspeed_image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chat MCP image tag or digest.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_network_extra_egress</span></code></p></td>
+<td><p>array of object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Additional reviewed destination-scoped network rules. Configurable in YAML.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_network_extra_ingress</span></code></p></td>
+<td><p>array of object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Additional reviewed ingress peers for standalone or diagnostic clients. Configurable in YAML.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_network_target_overrides</span></code></p></td>
+<td><p>object (open)</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Explicit destination peers and workload ports keyed by endpoint hostname for selectorless or cross-namespace Services. Configurable in YAML.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_rag_db_image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Registry path to Chatbot RAG database container image to use</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_rag_db_image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Chatbot RAG database container image tag or version to use</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.code_enabled</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>form: Enable Code Generation and Explanation</p></td>
+<td><p>Enable authenticated playbook and role generation and explanation.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.database_secret</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>External Koios Assistant database Secret. Only used when database.managed=false; configurable in YAML.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.disabled</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>form: Disable Koios Assistant</p></td>
+<td><p>Disable Koios Assistant and remove its gateway registration while retaining its data.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Registry path to API container image to use</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.image_pull_policy</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Always</span></code>, <code class="docutils literal notranslate"><span class="pre">always</span></code>, <code class="docutils literal notranslate"><span class="pre">Never</span></code>, <code class="docutils literal notranslate"><span class="pre">never</span></code>, <code class="docutils literal notranslate"><span class="pre">IfNotPresent</span></code>, <code class="docutils literal notranslate"><span class="pre">ifnotpresent</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IfNotPresent</span></code></p></td>
+<td><p></p></td>
+<td><p>The image pull policy</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>API container image tag or version to use</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lightspeed.name</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Name of the AnsibleAIConnect child; defaults to the platform name with the lightspeed suffix.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">loadbalancer_port</span></code></p></td>
+<td><p>integer</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>advanced: LoadBalancer Port</p></td>
+<td><p>Additional LoadBalancer port (80 by default; port 80 is always published).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">loadbalancer_protocol</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">http</span></code>, <code class="docutils literal notranslate"><span class="pre">https</span></code></p></td>
+<td><p></p></td>
+<td><p>advanced: LoadBalancer Protocol</p></td>
+<td><p>LoadBalancer protocol (http by default).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{'disabled':</span> <span class="pre">True}</span></code></p></td>
+<td><p>form: MCP server</p></td>
+<td><p>Independent MCP server with its own Route or Ingress. External writes require explicit opt-in; the assistant stays read-only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.allow_write_operations</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
+<td><p>form: Allow External MCP Writes</p></td>
+<td><p>Allow external OAuth clients to use platform writes with their own permissions. The assistant remains read-only.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.allowed_write_operations</span></code></p></td>
+<td><p>array of string</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">[]</span></code></p></td>
+<td><p></p></td>
+<td><p>Optional service-qualified operation IDs. Empty allows all available writes when enabled. YAML only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.api</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.api.replicas</span></code></p></td>
+<td><p>integer</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>form: MCP Replicas</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.api.resource_requirements</span></code></p></td>
+<td><p>object (open)</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>form: MCP Resources</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.catalog_profile</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minimal</span></code>, <code class="docutils literal notranslate"><span class="pre">intermediate</span></code>, <code class="docutils literal notranslate"><span class="pre">broad</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">broad</span></code></p></td>
+<td><p>form: MCP Catalog Profile</p></td>
+<td><p>Read catalog used by the MCP server.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.disabled</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>form: Disable MCP Server</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.hostname</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_annotations</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_class_name</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_controller_namespace_selector</span></code></p></td>
+<td><p>object (open)</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_controller_pod_selector</span></code></p></td>
+<td><p>object (open)</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_path</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_path_type</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_tls_secret</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.ingress_type</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.name</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.public_base_url</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.route_host</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.route_tls_secret</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mcp.route_tls_termination_mechanism</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">no_log</span></code></p></td>
+<td><p>boolean</p></td>
+<td><p></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
+<td><p>advanced: No Log Configuration</p></td>
+<td><p>Hide sensitive values in the operator log; only disable for debugging.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nodeport_port</span></code></p></td>
+<td><p>integer</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>advanced: NodePort Port</p></td>
+<td><p>Fixed nodePort with service_type NodePort.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">postgres_image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>hidden: PostgreSQL Image</p></td>
+<td><p>Registry path to the PostgreSQL container to use</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">postgres_image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>hidden: PostgreSQL Image Version</p></td>
+<td><p>PostgreSQL container image version to use</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Gateway proxy (Envoy) container.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.concurrency</span></code></p></td>
+<td><p>integer</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Number of Envoy worker threads. 0 means one per CPU core (Envoy default). Set this to limit worker threads on high-core-count nodes.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Resource requirements for the gateway proxy container.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits.cpu</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits.memory</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.limits.storage</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests.cpu</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests.memory</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.resource_requirements.requests.storage</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">proxy.security_context</span></code></p></td>
+<td><p>object (open)</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Settings to apply to the securityContext field of the proxy container.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">public_base_url</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>hidden: Public Base URL for Koios Automation Platform</p></td>
+<td><p>Public base URL of the platform (the edge: Route, Ingress or LoadBalancer).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>advanced: Redis deployment configuration</p></td>
+<td><p>Shared Redis with one ACL user per component.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.eda_redis_secret</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>hidden: External EDA redis configuration secret (Deprecated)</p></td>
+<td><p><strong>Deprecated.</strong> This field is ignored. Redis is no longer used by EDA. EDA now uses dispatcherd (backed by PostgreSQL). It will be removed in a future apiVersion.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.image</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>hidden: Deprecated Redis Image</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.image_version</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>hidden: Deprecated Redis Image Version</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.mode</span></code></p></td>
+<td><p>string</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">standalone</span></code></p></td>
+<td><p></p></td>
+<td><p>hidden: Deprecated Redis Mode</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.node_selector</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>advanced: Node Selector</p></td>
+<td><p>NodeSelector for the Redis pods.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.redis_secret</span></code></p></td>
+<td><p>string</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>advanced: External redis configuration secret</p></td>
+<td><p>Secret of your own external Redis for the gateway: host, port, password and optional username, redis_tls (true/false), redis_ssl_cert_reqs (none, optional, required) and redis_mode (standalone or cluster). The operator then does not deploy Redis. With TLS, trust a private CA with bundle_cacert_secret.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.replicas</span></code></p></td>
+<td><p>integer</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>form: Replicas</p></td>
+<td><p>Defines Redis Deployment replicas</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>advanced: Redis deployment resource requirements</p></td>
+<td><p>Resource requirements for the Redis container</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements.claims</span></code></p></td>
+<td><p>array of object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Claims lists the names of resources, defined in spec.resourceClaims, that are used by this container.   This is an alpha field and requires enabling the DynamicResourceAllocation feature gate.   This field is immutable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements.limits</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Limits describes the maximum amount of compute resources allowed. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.resource_requirements.requests</span></code></p></td>
+<td><p>object</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p>Requests describes the minimum amount of compute resources required. If Requests is omitted for a container, it defaults to Limits if that is explicitly specified, otherwise to an implementation-defined value. More info: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.security_context</span></code></p></td>
 <td><p>object (open)</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Redis Security Context</p></td>
 <td><p>Settings to apply to the securityContext field of the redis container.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy</span></code></p></td>
 <td><p>object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Strategy</p></td>
 <td><p>Accepted for compatibility and not used. The managed Redis is a single-replica StatefulSet.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.rollingUpdate</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.rollingUpdate</span></code></p></td>
 <td><p>object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>Rolling update config params. Present only if DeploymentStrategyType = RollingUpdate. — TODO: Update this to follow our convention for oneOf, whatever we decide it to be.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.rollingUpdate.maxSurge</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.rollingUpdate.maxSurge</span></code></p></td>
 <td><p>integer or string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>The maximum number of pods that can be scheduled above the desired number of pods. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). This can not be 0 if MaxUnavailable is 0. Absolute number is calculated from percentage by rounding up. Defaults to 25%. Example: when this is set to 30%, the new ReplicaSet can be scaled up immediately when the rolling update starts, such that the total number of old and new pods do not exceed 130% of desired pods. Once old pods have been killed, new ReplicaSet can be scaled up further, ensuring that total number of pods running at any time during the update is at most 130% of desired pods.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.rollingUpdate.maxUnavailable</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.rollingUpdate.maxUnavailable</span></code></p></td>
 <td><p>integer or string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>The maximum number of pods that can be unavailable during the update. Value can be an absolute number (ex: 5) or a percentage of desired pods (ex: 10%). Absolute number is calculated from percentage by rounding down. This can not be 0 if MaxSurge is 0. Defaults to 25%. Example: when this is set to 30%, the old ReplicaSet can be scaled down to 70% of desired pods immediately when the rolling update starts. Once new pods are ready, old ReplicaSet can be scaled down further, followed by scaling up the new ReplicaSet, ensuring that the total number of pods available at all times during the update is at least 70% of desired pods.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.type</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.strategy.type</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>Type of deployment. Can be “Recreate” or “RollingUpdate”. Default is RollingUpdate.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis.tolerations</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis.tolerations</span></code></p></td>
 <td><p>array of object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Tolerations</p></td>
 <td><p>Node tolerations for the Redis pods.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis_image</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis_image</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Redis Image</p></td>
 <td><p>Registry path to the redis container to use</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis_image_version</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis_image_version</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Redis Image Version</p></td>
 <td><p>Redis container image version to use</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">redis_mode</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">redis_mode</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">cluster</span></code>, <code class="docutils literal notranslate"><span class="pre">standalone</span></code></p></td>
 <td><p></p></td>
 <td><p>advanced: Redis Mode</p></td>
 <td><p>Redis mode: standalone (one pod, default) or cluster (six Valkey nodes: three masters and three replicas).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">route_annotations</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">route_annotations</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>form: Route Annotations</p></td>
 <td><p>Route annotations (YAML block of key: value).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">route_api_version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">route_api_version</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Route API Version</p></td>
 <td><p>Route API version (route.openshift.io/v1).</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">route_host</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">route_host</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>form: Route Host</p></td>
 <td><p>Route host; empty lets OpenShift assign it.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">route_tls_secret</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">route_tls_secret</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Route TLS credential secret</p></td>
 <td><p>Secret with tls.crt, tls.key and optionally ca.crt for the Route.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">route_tls_termination_mechanism</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">route_tls_termination_mechanism</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Edge</span></code>, <code class="docutils literal notranslate"><span class="pre">edge</span></code>, <code class="docutils literal notranslate"><span class="pre">Passthrough</span></code>, <code class="docutils literal notranslate"><span class="pre">passthrough</span></code></p></td>
 <td><p></p></td>
 <td><p>advanced: Route TLS termination mechanism</p></td>
 <td><p>Route TLS termination: Edge. Passthrough is not supported (Envoy does not serve TLS).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">service_account_annotations</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">service_account_annotations</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: Service Account Annotations</p></td>
 <td><p>ServiceAccount annotations</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">service_annotations</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">service_annotations</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>advanced: LoadBalancer Service Annotations</p></td>
 <td><p>Gateway Service annotations (YAML block of key: value).</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">service_type</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">service_type</span></code></p></td>
 <td><p>string</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ClusterIP</span></code>, <code class="docutils literal notranslate"><span class="pre">clusterip</span></code>, <code class="docutils literal notranslate"><span class="pre">LoadBalancer</span></code>, <code class="docutils literal notranslate"><span class="pre">loadbalancer</span></code>, <code class="docutils literal notranslate"><span class="pre">NodePort</span></code>, <code class="docutils literal notranslate"><span class="pre">nodeport</span></code></p></td>
 <td><p></p></td>
 <td><p>form: Service Type</p></td>
 <td><p>Gateway Service type: ClusterIP (default), LoadBalancer or NodePort.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ui</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ui</span></code></p></td>
 <td><p>object</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p>hidden: Platform UI</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ui.enabled</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ui.enabled</span></code></p></td>
 <td><p>boolean</p></td>
 <td><p></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ui.image</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ui.image</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ui.image_version</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ui.image_version</span></code></p></td>
 <td><p>string</p></td>
 <td><p></p></td>
 <td><p></p></td>

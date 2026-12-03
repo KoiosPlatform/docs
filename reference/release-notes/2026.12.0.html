@@ -1,0 +1,399 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koios Automation Platform 2026.12.0 — release notes &ndash; Koios Automation Platform</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=41de9001" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/ansible.css?v=5657ca2d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/rtd-ethical-ads.css?v=289b023e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/dark.css?v=82723a23" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/pygments-dark.css?v=027e451e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/koios.css?v=808fdb03" />
+
+  
+    <link rel="shortcut icon" href="../../_static/images/koios-favicon.svg"/>
+    <link rel="canonical" href="https://docs.koioss.com/reference/release-notes/2026.12.0.html" />
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=2d018451"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=b8bcef97"></script>
+      <script src="../../_static/js/theme-toggle.js?v=59cbb094"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Koios Automation Platform 2026.11.14 — release notes" href="2026.11.14.html" />
+    <link rel="prev" title="Releases" href="../releases.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+
+
+<script>
+  (function () {
+    var stored = null;
+    try {
+      stored = localStorage.getItem('koios-docs-theme');
+    } catch (e) {}
+    // Without a stored choice, follow the system preference (dark when it cannot be read).
+    var light = false;
+    try { light = window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', stored || (light ? 'light' : 'dark'));
+  })();
+</script>
+
+
+
+
+</head>
+
+<body class="wy-body-for-nav"><!-- extra body elements for Ansible beyond RTD Sphinx Theme -->
+
+<div class="DocSite-globalNav ansibleNav">
+  <ul>
+    <li><a href="#" class="asc-theme-toggle" title="Switch theme" aria-label="Switch theme"><svg viewBox="0 0 512 512" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M256 160c-52.9 0-96 43.1-96 96s43.1 96 96 96 96-43.1 96-96-43.1-96-96-96zm246.4 80.5l-94.7-47.3 33.5-100.4c4.5-13.6-8.4-26.5-21.9-21.9l-100.4 33.5-47.4-94.8c-6.4-12.8-24.6-12.8-31 0l-47.3 94.7L92.7 70.8c-13.6-4.5-26.5 8.4-21.9 21.9l33.5 100.4-94.7 47.4c-12.8 6.4-12.8 24.6 0 31l94.7 47.3-33.5 100.5c-4.5 13.6 8.4 26.5 21.9 21.9l100.4-33.5 47.3 94.7c6.4 12.8 24.6 12.8 31 0l47.3-94.7 100.4 33.5c13.6 4.5 26.5-8.4 21.9-21.9l-33.5-100.4 94.7-47.3c13-6.5 13-24.7.2-31.1zm-155.9 106c-49.9 49.9-131.1 49.9-181 0-49.9-49.9-49.9-131.1 0-181 49.9-49.9 131.1-49.9 181 0 49.9 49.9 49.9 131.1 0 181z"/></svg></a></li>
+  </ul>
+</div>
+
+<a class="DocSite-nav" href="/" style="padding-bottom: 30px;">
+
+  <img class="DocSiteNav-logo"
+    src="../../_static/images/koios-mark-white.svg"
+    alt="Koios">
+  <div class="DocSiteNav-title">Koios Automation Platform</div>
+</a>
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Koios Automation Platform
+          </a><!--- Based on https://github.com/rtfd/sphinx_rtd_theme/pull/438/files -->
+
+<div class="version">
+  
+    
+  
+</div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <label class="sr-only" for="q">Search docs:</label>
+    <input type="text" class="st-default-search-input" id="q" name="q" placeholder="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+  
+              <p class="caption" role="heading"><span class="caption-text">Get started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview/index.html">Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quickstart/index.html">Koios Automation Platform Quick Start</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Install and upgrade</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../install/index.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../upgrade_migration/index.html">Upgrades and Migrations</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configure the platform</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../configure/index.html">Configure the platform</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Koios Assistant</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../assistant/index.html">Koios Assistant</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Access management</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../access/index.html">Authentication and access</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation execution</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../userguide/index.html">Automating with Koios Automation Platform</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation decisions</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../eda/index.html">Event-Driven Ansible</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Automation content</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../hub/index.html">Automation hub</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Operate</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../operate/index.html">Operate</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../administration/index.html">Administering Koios Automation Platform Deployments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Configuration as code and API</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../configure/casc.html">Configuration as code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rest_api/index.html">automation controller API Reference</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../index.html">Reference</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../releases.html">Releases</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Koios Automation Platform 2026.12.0 — release notes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#upgrading-from-2026-11-x">Upgrading from 2026.11.x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#changes">Changes</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#requirements-and-capacity">Requirements and capacity</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#images">Images</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validated">Validated</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#known-limitations">Known limitations</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.14.html">Koios Automation Platform 2026.11.14 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.13.html">Koios Automation Platform 2026.11.13 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.12.html">Koios Automation Platform 2026.11.12 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.11.html">Koios Automation Platform 2026.11.11 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.10.html">Koios Automation Platform 2026.11.10 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.9.html">Koios Automation Platform 2026.11.9 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.8.html">Koios Automation Platform 2026.11.8 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.7.html">Koios Automation Platform 2026.11.7 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.6.html">Koios Automation Platform 2026.11.6 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.5.html">Koios Automation Platform 2026.11.5 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.4.html">Koios Automation Platform 2026.11.4 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.3.html">Koios Automation Platform 2026.11.3 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.2.html">Koios Automation Platform 2026.11.2 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.1.html">Koios Automation Platform 2026.11.1 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="2026.11.0.html">Koios Automation Platform 2026.11.0 — release notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../releases.html#images-of-2026-12-0">Images of 2026.12.0</a></li>
+</ul>
+</li>
+</ul>
+
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Koios Automation Platform</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../releases.html">Releases</a></li>
+      <li class="breadcrumb-item active">Koios Automation Platform 2026.12.0 — release notes</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+
+  
+           <div itemprop="articleBody">
+             
+  <!-- Generated by koios-build build/docs/generate.py from koios-build docs/release-notes-2026.12.0.md. Do not edit. -->
+<section id="koios-automation-platform-2026-12-0-release-notes">
+<h1>Koios Automation Platform 2026.12.0 — release notes<a class="headerlink" href="#koios-automation-platform-2026-12-0-release-notes" title="Link to this heading"></a></h1>
+<p>Published 2026-12-03 in the private registry <code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform</span></code>. Catalog:
+<code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform/koios-operator-catalog&#64;sha256:86444d6b4b453b38fb0fec0c66e0157bef52e054a102b18f3f8cc9f420355b06</span></code>
+(see <a class="reference internal" href="../../install/openshift.html"><span class="std std-doc">olm-install.md</span></a>).</p>
+<p>Reissued on the same day with the same number: the first publication shipped an assistant operator without the
+registry pull secret, so it could not pull its image on Kubernetes. Use the catalog above and the <code class="docutils literal notranslate"><span class="pre">2026.12.0</span></code> tag of
+<code class="docutils literal notranslate"><span class="pre">koios-installer</span></code>; if you installed the first publication, update the CatalogSource to this catalog.</p>
+<p>Koios Assistant adds documentation chat, platform queries and code generation to the platform UI.</p>
+<section id="upgrading-from-2026-11-x">
+<h2>Upgrading from 2026.11.x<a class="headerlink" href="#upgrading-from-2026-11-x" title="Link to this heading"></a></h2>
+<p>Update the <code class="docutils literal notranslate"><span class="pre">koios-operators</span></code> CatalogSource to the published catalog reference above, then change the existing
+Subscription channel from <code class="docutils literal notranslate"><span class="pre">stable-2026.11</span></code> to <code class="docutils literal notranslate"><span class="pre">stable-2026.12</span></code>, or from
+<code class="docutils literal notranslate"><span class="pre">stable-2026.11-cluster-scoped</span></code> to <code class="docutils literal notranslate"><span class="pre">stable-2026.12-cluster-scoped</span></code>. Preserve the installation mode and namespace.
+Changing the catalog or its default channel does not move an existing Subscription to a new monthly channel.
+Review the InstallPlan and approve it if the Subscription uses manual approval.</p>
+<p>The package remains <code class="docutils literal notranslate"><span class="pre">koios-platform-operator</span></code>. The bundle adds <code class="docutils literal notranslate"><span class="pre">koios-assistant-operator</span></code> alongside the gateway,
+controller, EDA and hub operators. Do not install a separate assistant operator or switch installation variants to
+perform this upgrade. Without OLM, use the operator manifests from the <code class="docutils literal notranslate"><span class="pre">2026.12.0</span></code> release of <code class="docutils literal notranslate"><span class="pre">koios-installer</span></code>; the same set includes the assistant operator, its CRDs and RBAC.</p>
+<p>Back up the platform before upgrading and check capacity for rolling updates. Installing the assistant operator
+alone does not enable the assistant: set <code class="docutils literal notranslate"><span class="pre">lightspeed.disabled:</span> <span class="pre">false</span></code> and provide its model configuration first.</p>
+</section>
+<section id="changes">
+<h2>Changes<a class="headerlink" href="#changes" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Koios Assistant in the UI.</strong> Chat answers questions using the platform documentation through retrieval-augmented
+generation (RAG). With the assistant enabled, <code class="docutils literal notranslate"><span class="pre">lightspeed.chat_tools.mode:</span> <span class="pre">platform</span></code> is the default: read-only
+tools can query controller, EDA and hub using the current user’s identity and permissions. Set the mode to
+<code class="docutils literal notranslate"><span class="pre">disabled</span></code> for documentation-only chat, or <code class="docutils literal notranslate"><span class="pre">custom</span></code> to select the tool services through user configuration.
+The release uses the full permitted catalog, without the experimental embedding tool selector.</p></li>
+<li><p><strong>Generate and explain automation.</strong> Enable <code class="docutils literal notranslate"><span class="pre">lightspeed.code_enabled</span></code> to generate or explain playbooks and roles.
+Generated playbooks and role tasks go through syntax checks and offline <code class="docutils literal notranslate"><span class="pre">ansible-lint</span></code>, with remaining findings
+returned as warnings. If lint cannot run, fails or exceeds its budget, the response carries <code class="docutils literal notranslate"><span class="pre">koios:lint-not-run</span></code>;
+it must not be treated as validated code. Review and test generated automation before running it. Generation
+does not launch jobs or execute the generated automation against managed hosts.</p></li>
+<li><p><strong>Question limits and response state.</strong> The default chat quota is 10 requests per minute per authenticated user,
+shared by streaming and non-streaming chat; <code class="docutils literal notranslate"><span class="pre">CHAT_RATE_THROTTLE</span></code> configures the rate. The UI shows progress during
+an active response. Interrupted streams retain partial text and are not automatically resubmitted. Output-limit
+responses are marked incomplete; context-limit errors ask the user to reduce the request or start a new conversation.</p></li>
+<li><p><strong>Privacy notice.</strong> The chat explains that documentation and platform data obtained within the user’s permissions
+are sent to the model configured by the administrator. Do not submit personal or business-sensitive information.
+Review the configured provider’s data handling and retention policy; platform authorization does not prevent data
+returned by an authorized tool from being sent to that provider.</p></li>
+<li><p><strong>External read-only MCP access.</strong> The independent MCP server supports external clients authenticated through the
+platform’s OAuth flow. Set <code class="docutils literal notranslate"><span class="pre">mcp.disabled:</span> <span class="pre">false</span></code> separately from the assistant. It uses its own TLS Route on OpenShift or
+Ingress on Kubernetes, not a gateway <code class="docutils literal notranslate"><span class="pre">/mcp/</span></code> prefix. Configure the public hostname, CA trust and Ingress controller
+selectors as required by the cluster. Use the URL exposed by <code class="docutils literal notranslate"><span class="pre">status.mcpURL</span></code> and keep
+<code class="docutils literal notranslate"><span class="pre">mcp.allow_write_operations:</span> <span class="pre">false</span></code> for read-only access. The chat’s tool permissions remain independent of
+external MCP configuration.</p></li>
+<li><p><strong>Assistant backup and restore.</strong> Platform backup includes the assistant database, conversation ownership records,
+field-encryption key and platform-managed OAuth Secret when the assistant is present. The provider/model Secret
+is user-managed and must be supplied at the destination. Tools and gateway configuration are regenerated.
+If the source uses <code class="docutils literal notranslate"><span class="pre">lightspeed.auth_config_secret_name</span></code>, prepare a different Secret for an independent destination,
+containing the destination URL and OAuth credentials, and select it through
+<code class="docutils literal notranslate"><span class="pre">spec.spec_overrides.lightspeed.auth_config_secret_name</span></code> on <code class="docutils literal notranslate"><span class="pre">KoiosPlatformRestore</span></code>. Do not edit the Secret used by
+the source. As in the reference platform, a restore drops the backed-up <code class="docutils literal notranslate"><span class="pre">hostname</span></code> and <code class="docutils literal notranslate"><span class="pre">route_host</span></code> (and the MCP
+server’s) so the destination gets its own address; set them in <code class="docutils literal notranslate"><span class="pre">spec_overrides</span></code> to keep a public hostname, also
+when restoring under the same name. On Kubernetes an Ingress without <code class="docutils literal notranslate"><span class="pre">hostname</span></code> has no host rule and accepts any
+host. <code class="docutils literal notranslate"><span class="pre">public_base_url</span></code> and <code class="docutils literal notranslate"><span class="pre">mcp.public_base_url</span></code> are kept from the backup and take precedence over the computed
+address: for an independent copy, override them as well, together with any user-supplied OAuth Secret. The SQLite conversation stores of llama-stack live on the chat pod’s <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> and are <strong>not backed
+up</strong>: restoring PostgreSQL does not restore the complete conversation history, and replacing the pod loses that
+ephemeral state.</p></li>
+</ul>
+<section id="requirements-and-capacity">
+<h3>Requirements and capacity<a class="headerlink" href="#requirements-and-capacity" title="Link to this heading"></a></h3>
+<p>Supply an OpenAI-compatible model endpoint accessible from the assistant pods and a user-managed Kubernetes Secret
+selected by <code class="docutils literal notranslate"><span class="pre">lightspeed.chatbot_config_secret_name</span></code>. Its configuration includes <code class="docutils literal notranslate"><span class="pre">chatbot_model</span></code>, <code class="docutils literal notranslate"><span class="pre">chatbot_url</span></code>,
+<code class="docutils literal notranslate"><span class="pre">chatbot_llm_provider_type</span></code> and <code class="docutils literal notranslate"><span class="pre">chatbot_token</span></code>. Keep credentials in the Secret, not inline in the platform CR.
+Configure TLS trust and proxy settings for your endpoint. No inference server or model weights for generation are
+installed by this release; model serving capacity is separate from the platform requirements.</p>
+<p>The following estimate uses default memory <strong>requests</strong>, not measured consumption or production sizing. It assumes
+one API replica, one chatbot replica, all four chat tool containers, the assistant operator and one external MCP
+replica, without resource overrides:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Added workload/container</p></th>
+<th class="head text-right"><p>Default memory request</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Assistant API</p></td>
+<td class="text-right"><p>5000 MiB</p></td>
+</tr>
+<tr class="row-odd"><td><p>Chatbot</p></td>
+<td class="text-right"><p>5000 MiB</p></td>
+</tr>
+<tr class="row-even"><td><p>Four chat tool containers</p></td>
+<td class="text-right"><p>256 MiB each; 1024 MiB total</p></td>
+</tr>
+<tr class="row-odd"><td><p>Assistant operator</p></td>
+<td class="text-right"><p>256 MiB</p></td>
+</tr>
+<tr class="row-even"><td><p>External MCP server</p></td>
+<td class="text-right"><p>500 MiB</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Estimated additional total</strong></p></td>
+<td class="text-right"><p><strong>11780 MiB (about 11.5 GiB)</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>The RAG initialization container requests 256 MiB; it runs before the chatbot containers, rather than alongside
+them. Budget separately for additional replicas, rolling-update surge, existing platform services, database growth
+and the external model server. Override resources through the supported API/chatbot and per-tool resource fields
+only after checking your workload and available capacity.</p>
+</section>
+</section>
+<section id="images">
+<h2>Images<a class="headerlink" href="#images" title="Link to this heading"></a></h2>
+<p>New image repositories under <code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">koios-assistant-api</span></code>: authenticated chat and code API.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">koios-assistant-chatbot</span></code>: chat orchestration and documentation retrieval.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">koios-assistant-rag</span></code>: documentation index and its embedding model.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">koios-mcp</span></code>: independent MCP server and the chat’s service-specific tool containers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">koios-assistant-operator</span></code>: assistant and MCP lifecycle management.</p></li>
+</ul>
+<p>The release also rebuilds the controller, EDA, hub, UI and platform gateway images. Every image is referenced by
+digest in the bundle and in <code class="docutils literal notranslate"><span class="pre">koios-installer</span></code>; the full list is in the release manifest.</p>
+</section>
+<section id="validated">
+<h2>Validated<a class="headerlink" href="#validated" title="Link to this heading"></a></h2>
+<p>With the published catalog and images (2026-12-03):</p>
+<ul class="simple">
+<li><p>OpenShift (single-node lab): upgrade from 2026.11.14 through OLM by changing the Subscription channel to
+<code class="docutils literal notranslate"><span class="pre">stable-2026.12-cluster-scoped</span></code>; the CSV reached <code class="docutils literal notranslate"><span class="pre">Succeeded</span></code> with the five operators, the platform reconciled to
+2026.12.0 and every pod runs images by digest. A job ran successfully; chat answered with streaming; the external
+MCP server through its Route passed the read-only checks for two users (no write tools, no new jobs, no access to
+the other user’s job output). The About dialog shows 2026.12.0 for every component in light and dark themes.</p></li>
+<li><p>Kubernetes (k3d lab): upgrade of the five operators from the installer manifests; job, chat with streaming and the
+external MCP server through its Ingress with TLS verification passed the same checks.</p></li>
+</ul>
+<p>With the release candidates before publication (the published operands; the operators were later rebuilt only with
+the final image pins and the registry pull secret):</p>
+<ul class="simple">
+<li><p>OLM installation of the cluster-scoped bundle on Kubernetes with only the permissions of the CSV.</p></li>
+<li><p>Per-user question quota on both chat endpoints; conversation and resource isolation between users, including
+after cache invalidation and an API restart; platform, EDA and hub tools with write operations refused; code
+generation; invalid tokens rejected.</p></li>
+<li><p>Assistant backup and restore on Kubernetes with managed OAuth credentials, user-supplied credentials and the same
+platform name; on OpenShift, the backup and the data phase of the restore.</p></li>
+</ul>
+</section>
+<section id="known-limitations">
+<h2>Known limitations<a class="headerlink" href="#known-limitations" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>A single API replica can be temporarily unavailable while its pod restarts or is replaced; an HTTP 503 was
+observed after an API restart. This is an availability limitation, not evidence of cross-user disclosure.</p></li>
+<li><p>The per-user question quota is not an aggregate concurrency or capacity limit for the model. The supported total
+load depends on the configured model server.</p></li>
+<li><p>Lint concurrency is bounded per API process, not globally across replicas. Syntax and lint results do not establish
+that generated automation is correct, secure or suitable for the target environment.</p></li>
+<li><p>Answers and references can be incomplete or irrelevant. Large tool results and conversation history can exceed the
+model context, especially with the full tool catalog. Reducing browser payloads does not remove the upstream
+chatbot-to-API SSE line-size limit. Check incomplete-response notices and review commands and configuration carefully.</p></li>
+<li><p>Conversation history on <code class="docutils literal notranslate"><span class="pre">emptyDir</span></code> is ephemeral and is not recovered by platform backup/restore. User-managed model
+and OAuth credentials require destination preparation as described above.</p></li>
+<li><p>Full end-to-end restore of the assistant on OpenShift was not validated (only the data phase, for capacity
+reasons); end-to-end restores were validated on Kubernetes.</p></li>
+<li><p>Clean installations and the namespaced installation variant were not repeated with the published catalog; they
+use the same bundle content as the validated cluster-scoped upgrade.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          
+
+<footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../releases.html" class="btn btn-neutral float-left" title="Releases" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="2026.11.14.html" class="btn btn-neutral float-right" title="Koios Automation Platform 2026.11.14 — release notes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Koios Solutions. Portions 2026, Red Hat, Inc. and 2026, CtrlIQ, Inc..</p>
+  </div>
+
+  
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script><!-- extra footer elements for Ansible beyond RTD Sphinx Theme -->
+
+<p class="koios-legal">Licensed under the <a href="../../LICENSE.txt">Apache License 2.0</a>; see the <a href="../../NOTICE.txt">NOTICE</a> for the origin of this documentation.</p>
+
+</body>
+</html>
