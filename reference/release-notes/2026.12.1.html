@@ -145,10 +145,11 @@
 <li class="toctree-l4"><a class="reference internal" href="#object-names-aligned-with-the-reference-architecture">Object names aligned with the reference architecture</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#fewer-failed-requests-when-the-assistant-api-restarts">Fewer failed requests when the assistant API restarts</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#product-name-in-visible-texts">Product name in visible texts</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#koios-assistant-documentation-index">Koios Assistant documentation index</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#upgrading-from-2026-12-0">Upgrading from 2026.12.0</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#installing-over-the-first-2026-12-1-build">Installing over the first 2026.12.1 build</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-over-an-earlier-2026-12-1-build">Installing over an earlier 2026.12.1 build</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#images">Images</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#validated">Validated</a></li>
 </ul>
@@ -205,14 +206,15 @@
 <section id="koios-automation-platform-2026-12-1-release-notes">
 <h1>Koios Automation Platform 2026.12.1 — release notes<a class="headerlink" href="#koios-automation-platform-2026-12-1-release-notes" title="Link to this heading"></a></h1>
 <p>Published 2026-12-04 in the private registry <code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform</span></code>. Catalog:
-<code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform/koios-operator-catalog&#64;sha256:e530f8432271dffce5b7a9818453bf989cbda2006835b49079ca5d7564ad4278</span></code>
+<code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform/koios-operator-catalog&#64;sha256:8195c64b5cd45574cfea4f08ab33515652afb6c2a8e91cd840d2627ad691ba3d</span></code>
 (see <a class="reference internal" href="../../install/openshift.html"><span class="std std-doc">olm-install.md</span></a>).</p>
 <p>Patch release of the December channels: platform object names aligned with the reference architecture, fewer
 failed requests when the assistant API restarts, and the Koios Automation Platform name in visible texts
 (names that other components use and references to upstream documentation are kept; see below).</p>
-<p>This build replaces the first 2026.12.1 build published the same day (catalog <code class="docutils literal notranslate"><span class="pre">f2e52974…</span></code>), which still showed the
-upstream product name in some texts. If you installed that build, see
-<a class="reference internal" href="#installing-over-the-first-2026-12-1-build">Installing over the first 2026.12.1 build</a>.</p>
+<p>This build replaces two earlier 2026.12.1 builds published the same day: the first (catalog <code class="docutils literal notranslate"><span class="pre">f2e52974…</span></code>) still
+showed the upstream product name in some texts, and the second (catalog <code class="docutils literal notranslate"><span class="pre">e530f843…</span></code>) shipped the assistant’s
+documentation index built from the 2026.11.14 documentation. If you installed either, see
+<a class="reference internal" href="#installing-over-an-earlier-2026-12-1-build">Installing over an earlier 2026.12.1 build</a>.</p>
 <section id="changes">
 <h2>Changes<a class="headerlink" href="#changes" title="Link to this heading"></a></h2>
 <section id="object-names-aligned-with-the-reference-architecture">
@@ -278,6 +280,17 @@ describe the installation by operators, and present external guides as upstream 
 EDA uses to launch controller jobs, API groups, environment variables and command names.</p></li>
 </ul>
 </section>
+<section id="koios-assistant-documentation-index">
+<h3>Koios Assistant documentation index<a class="headerlink" href="#koios-assistant-documentation-index" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The assistant answers from an index of the current documentation, so it knows the December releases and the
+Koios Assistant pages. Earlier builds of 2026.12.0 and 2026.12.1 used the 2026.11.14 documentation.</p></li>
+<li><p>The index is built when the release is prepared, so the copy of these release notes inside the index names an
+earlier build’s catalog. To know the installed version, check the platform (for example <strong>About</strong>): the assistant
+can also read it from the running platform, but an answer drawn from the documentation may mention an earlier
+release.</p></li>
+</ul>
+</section>
 </section>
 <section id="upgrading-from-2026-12-0">
 <h2>Upgrading from 2026.12.0<a class="headerlink" href="#upgrading-from-2026-12-0" title="Link to this heading"></a></h2>
@@ -305,34 +318,38 @@ namespace and does not belong to the platform, the operator stops with an explic
 Rename or remove that object, then let the platform reconcile.</p></li>
 </ul>
 </section>
-<section id="installing-over-the-first-2026-12-1-build">
-<h2>Installing over the first 2026.12.1 build<a class="headerlink" href="#installing-over-the-first-2026-12-1-build" title="Link to this heading"></a></h2>
+<section id="installing-over-an-earlier-2026-12-1-build">
+<h2>Installing over an earlier 2026.12.1 build<a class="headerlink" href="#installing-over-an-earlier-2026-12-1-build" title="Link to this heading"></a></h2>
 <p>OLM does not reinstall a version that is already installed. With OLM, update the CatalogSource to the catalog above,
 delete the <code class="docutils literal notranslate"><span class="pre">koios-operator.v2026.12.1…</span></code> CSV and, if OLM does not install it again within a few minutes, delete and
 recreate the Subscription with the same specification. The platform, its custom resources and its data are kept.
-With the release manifests, get the installer again (an existing checkout keeps the first build’s <code class="docutils literal notranslate"><span class="pre">2026.12.1</span></code>
-tag: fetch the tag with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">--tags</span> <span class="pre">--force</span></code>, or clone again) and apply the manifests again.</p>
+With the release manifests, get the installer again (an existing checkout keeps an earlier build’s <code class="docutils literal notranslate"><span class="pre">2026.12.1</span></code>
+tag: run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">--tags</span> <span class="pre">--force</span></code> and then <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">2026.12.1</span></code>, after keeping any local changes, or clone
+again) and apply the manifests again.</p>
 </section>
 <section id="images">
 <h2>Images<a class="headerlink" href="#images" title="Link to this heading"></a></h2>
 <p>Rebuilt: controller, EDA, hub, UI, platform gateway and assistant API, and the gateway, controller and assistant
-operators; the controller, gateway, UI and the three operators again in this build. The other images are carried
-from 2026.12.0 by digest. Every image is referenced by digest in the bundle
+operators, and the Koios Assistant documentation index (built from the current documentation, which includes the
+December releases and the assistant’s own pages). The other images are carried from 2026.12.0 by digest. Every image is referenced by digest in the bundle
 and in <code class="docutils literal notranslate"><span class="pre">koios-installer</span></code>; the full list is in the release manifest.</p>
 </section>
 <section id="validated">
 <h2>Validated<a class="headerlink" href="#validated" title="Link to this heading"></a></h2>
 <p>This build, with the published catalog and images (2026-12-04):</p>
 <ul class="simple">
-<li><p>OpenShift (single-node lab): reinstalled over the first 2026.12.1 build as described above (the Subscription had
+<li><p>OpenShift (single-node lab): reinstalled over an earlier 2026.12.1 build as described above (the Subscription had
 to be recreated); the CSV reached <code class="docutils literal notranslate"><span class="pre">Succeeded</span></code> with the five operators by digest and the platform reconciled. A job
 ran successfully; chat answered with streaming; the assistant’s OAuth configuration matched the platform address;
 the external MCP server passed the read-only checks. The installed custom resource definitions, the CSV and the
 served UI show no upstream product name, apart from the kept names listed in the changes.</p></li>
+<li><p>Koios Assistant: asked in the chat for the latest version according to the documentation, the assistant answered
+2026.12.1 from the Releases page in both labs.</p></li>
 <li><p>Kubernetes (k3d lab): the five operators from the release manifests; job, chat with streaming and the external MCP
 server passed the same checks, and the installed custom resource definitions show no upstream product name in their descriptions.</p></li>
 </ul>
-<p>The first 2026.12.1 build, with the same changes except the product name, was validated as follows:</p>
+<p>The earlier 2026.12.1 builds, with the same changes except the product name and the documentation index, were
+validated as follows:</p>
 <ul class="simple">
 <li><p>OpenShift (single-node lab): upgrade from 2026.12.0 through OLM by updating the CatalogSource; the CSV reached
 <code class="docutils literal notranslate"><span class="pre">Succeeded</span></code> with the five operators by digest and the platform reconciled to 2026.12.1 with the renamed objects
