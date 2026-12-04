@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>20. Automation Controller Configuration &ndash; Koios Automation Platform</title>
+  <title>21. Automation Controller Configuration &ndash; Koios Automation Platform</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=41de9001" />
       <link rel="stylesheet" type="text/css" href="../_static/css/ansible.css?v=5657ca2d" />
       <link rel="stylesheet" type="text/css" href="../_static/css/rtd-ethical-ads.css?v=289b023e" />
@@ -29,8 +29,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="21. Isolation functionality and variables" href="isolation_variables.html" />
-    <link rel="prev" title="19. The awx-manage Utility" href="awx-manage.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+    <link rel="next" title="22. Isolation functionality and variables" href="isolation_variables.html" />
+    <link rel="prev" title="20. The awx-manage Utility" href="awx-manage.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
 
 
 <script>
@@ -146,27 +146,28 @@
 <li class="toctree-l2"><a class="reference internal" href="metrics.html">13. Metrics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">14. Improving Automation Controller Performance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="secret_handling.html">15. Secret handling and connection security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">16. Proxy Support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">17. Backup and Restore</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">18. Security Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">19. The <em>awx-manage</em> Utility</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">20. Automation Controller Configuration</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#authentication">20.1. Authentication</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#job-settings">20.2. Job Settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#system-settings">20.3. System Settings</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#user-interface">20.4. User Interface</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#configure-the-login-page">20.4.1. Configure the login page</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#custom-login-logo">20.4.2. Custom login logo</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#custom-login-information">20.4.3. Custom login information</a></li>
-<li class="toctree-l4"><a class="reference internal" href="#restore-the-default-login-page">20.4.4. Restore the default login page</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html">16. Workload Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">17. Proxy Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">18. Backup and Restore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">19. Security Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">20. The <em>awx-manage</em> Utility</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">21. Automation Controller Configuration</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#authentication">21.1. Authentication</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#job-settings">21.2. Job Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#system-settings">21.3. System Settings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#user-interface">21.4. User Interface</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#configure-the-login-page">21.4.1. Configure the login page</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-login-logo">21.4.2. Custom login logo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#custom-login-information">21.4.3. Custom login information</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#restore-the-default-login-page">21.4.4. Restore the default login page</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">21. Isolation functionality and variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">22. Kerberos Authentication for Windows Jobs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">23. Troubleshooting Automation Controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">24. Automation controller Tips and Tricks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">22. Isolation functionality and variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">23. Kerberos Authentication for Windows Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">24. Troubleshooting Automation Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">25. Automation controller Tips and Tricks</a></li>
 </ul>
 </li>
 </ul>
@@ -197,7 +198,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Administering Koios Automation Platform Deployments</a></li>
-      <li class="breadcrumb-item active"><span class="section-number">20. </span>Automation Controller Configuration</li>
+      <li class="breadcrumb-item active"><span class="section-number">21. </span>Automation Controller Configuration</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -209,24 +210,24 @@
            <div itemprop="articleBody">
              
   <section id="automation-controller-configuration">
-<span id="ag-configure-koios"></span><h1><span class="section-number">20. </span>Automation Controller Configuration<a class="headerlink" href="#automation-controller-configuration" title="Link to this heading"></a></h1>
+<span id="ag-configure-koios"></span><h1><span class="section-number">21. </span>Automation Controller Configuration<a class="headerlink" href="#automation-controller-configuration" title="Link to this heading"></a></h1>
 <p id="configure-koios-overview"><span id="index-0"></span>Koios Automation Platform separates service settings from deployment configuration. Use <strong>Settings &gt; Automation Execution</strong> for controller settings, <strong>Settings &gt; Platform gateway</strong> for gateway settings, and the <code class="docutils literal notranslate"><span class="pre">KoiosPlatform</span></code> custom resource for deployment configuration. Authentication providers and mappings belong to the gateway; see <a class="reference internal" href="../access/authentication.html"><span class="doc">Authentication methods</span></a>.</p>
 <img alt="Settings navigation showing Platform gateway and the Automation Execution categories." src="../_images/ug-settings-menu-screen.png" />
 <p>Open a controller settings page and click <strong>Edit</strong>. Change the fields you need, then click <strong>Save</strong> to return to its details page, or <strong>Cancel</strong> to discard the edits. Boolean settings are check boxes. Field help explains the accepted values and units.</p>
 <p>Fields that support resetting have a reset control. <strong>Revert all to default</strong> opens a confirmation dialog for a broader reset; it is not limited to the field you are editing. Review its scope before confirming with <strong>Revert all</strong>.</p>
 <p>Settings supplied by the operator as deployment settings are read-only in the API and UI. Change them in the <code class="docutils literal notranslate"><span class="pre">KoiosPlatform</span></code> instead of editing files in a pod. See <a class="reference internal" href="troubleshooting.html#admin-troubleshooting-extra-settings"><span class="std std-ref">Deployment-managed settings</span></a> and <a class="reference internal" href="../reference/koiosplatform.html"><span class="doc">KoiosPlatform</span></a>.</p>
 <section id="authentication">
-<h2><span class="section-number">20.1. </span>Authentication<a class="headerlink" href="#authentication" title="Link to this heading"></a></h2>
+<h2><span class="section-number">21.1. </span>Authentication<a class="headerlink" href="#authentication" title="Link to this heading"></a></h2>
 <p>Users log in through the platform gateway, which handles authentication across services. Configure authentication under <strong>Access Management &gt; Authentication Methods</strong>; see <a class="reference internal" href="../access/authentication.html"><span class="doc">Authentication methods</span></a>. Session and gateway security settings are under <strong>Settings &gt; Platform gateway</strong>; see <a class="reference internal" href="../access/sessions.html"><span class="doc">Sessions and passwords</span></a>.</p>
 </section>
 <section id="job-settings">
-<span id="configure-koios-jobs"></span><h2><span class="section-number">20.2. </span>Job Settings<a class="headerlink" href="#job-settings" title="Link to this heading"></a></h2>
+<span id="configure-koios-jobs"></span><h2><span class="section-number">21.2. </span>Job Settings<a class="headerlink" href="#job-settings" title="Link to this heading"></a></h2>
 <p>Open <strong>Settings &gt; Automation Execution &gt; Job</strong> and click <strong>Edit</strong>. This page includes controller job defaults, allowed ad hoc modules, job timeouts, Galaxy access, and execution isolation settings. Available fields depend on the settings exposed by the controller API.</p>
 <img alt="Job settings edit form with current controller settings." src="../_images/configure-koios-jobs.png" />
 <p>Use the help text for each field rather than assuming all numeric fields have the same unit. For Galaxy configuration, see <a class="reference internal" href="../userguide/projects.html#ug-galaxy"><span class="std std-ref">Ansible Galaxy Support</span></a>; for execution environments, see <a class="reference internal" href="../userguide/execution_environments.html#ug-execution-environments"><span class="std std-ref">Execution Environments</span></a>. Click <strong>Save</strong> to apply the changes.</p>
 </section>
 <section id="system-settings">
-<span id="configure-koios-system"></span><h2><span class="section-number">20.3. </span>System Settings<a class="headerlink" href="#system-settings" title="Link to this heading"></a></h2>
+<span id="configure-koios-system"></span><h2><span class="section-number">21.3. </span>System Settings<a class="headerlink" href="#system-settings" title="Link to this heading"></a></h2>
 <p>Open <strong>Settings &gt; Automation Execution &gt; System</strong> and click <strong>Edit</strong>. This page includes <strong>Base URL of the service</strong>, activity stream settings, user visibility settings, and the default execution environment.</p>
 <p>Verify <strong>Base URL of the service</strong> (<code class="docutils literal notranslate"><span class="pre">TOWER_URL_BASE</span></code>) against the public platform URL so notification links point to the address users can reach. Changing this setting does not change the gateway Route, Ingress or TLS configuration; configure those through the <code class="docutils literal notranslate"><span class="pre">KoiosPlatform</span></code>.</p>
 <img alt="System settings including the public base URL and activity stream controls." src="../_images/configure-koios-system.png" />
@@ -235,10 +236,10 @@
 <p>Controller token and authentication settings do not configure platform gateway tokens or sign-in. For platform tokens, see <a class="reference internal" href="../access/tokens.html"><span class="doc">API tokens and OAuth applications</span></a>.</p>
 </section>
 <section id="user-interface">
-<span id="configure-koios-ui"></span><h2><span class="section-number">20.4. </span>User Interface<a class="headerlink" href="#user-interface" title="Link to this heading"></a></h2>
+<span id="configure-koios-ui"></span><h2><span class="section-number">21.4. </span>User Interface<a class="headerlink" href="#user-interface" title="Link to this heading"></a></h2>
 <p id="index-1">Koios Automation Platform supports a custom logo and notice on the platform gateway login page. The application header and browser title retain the platform branding; there are no <strong>Custom Header Logo</strong> or <strong>Custom Browser Title</strong> settings in the current platform UI.</p>
 <section id="configure-the-login-page">
-<h3><span class="section-number">20.4.1. </span>Configure the login page<a class="headerlink" href="#configure-the-login-page" title="Link to this heading"></a></h3>
+<h3><span class="section-number">21.4.1. </span>Configure the login page<a class="headerlink" href="#configure-the-login-page" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
 <li><p>As a platform administrator, open <strong>Settings &gt; Platform gateway</strong>.</p></li>
 <li><p>Click <strong>Edit platform gateway settings</strong> and find <strong>Custom Login</strong>.</p></li>
@@ -249,17 +250,17 @@
 <p>The gateway settings API is <code class="docutils literal notranslate"><span class="pre">/api/gateway/v1/settings/all/</span></code>. Controller settings such as <code class="docutils literal notranslate"><span class="pre">CUSTOM_LOGO</span></code> and <code class="docutils literal notranslate"><span class="pre">CUSTOM_LOGIN_INFO</span></code> do not configure the platform login page.</p>
 </section>
 <section id="custom-login-logo">
-<h3><span class="section-number">20.4.2. </span>Custom login logo<a class="headerlink" href="#custom-login-logo" title="Link to this heading"></a></h3>
+<h3><span class="section-number">21.4.2. </span>Custom login logo<a class="headerlink" href="#custom-login-logo" title="Link to this heading"></a></h3>
 <p>Upload a GIF, PNG or JPEG file: <strong>Browse</strong> opens a file selector, or drag the file onto the field. The form stores it as a base64 data URL (<code class="docutils literal notranslate"><span class="pre">data:image/png;base64,&lt;encoded</span> <span class="pre">image&gt;</span></code>), which is the value to supply when you configure <code class="docutils literal notranslate"><span class="pre">custom_logo</span></code> through the gateway settings API. SVG is not supported by this setting. The platform login page displays the custom image at a height of 64 pixels; choose its proportions accordingly.</p>
 <img alt="The Custom Login section of the platform gateway settings with an example notice and an uploaded logo." src="../_images/configure-koios-ui-logo-filled.png" />
 <p>Open the login page in a separate signed-out browser session to check the result. Check the image in both light and dark themes.</p>
 </section>
 <section id="custom-login-information">
-<h3><span class="section-number">20.4.3. </span>Custom login information<a class="headerlink" href="#custom-login-information" title="Link to this heading"></a></h3>
+<h3><span class="section-number">21.4.3. </span>Custom login information<a class="headerlink" href="#custom-login-information" title="Link to this heading"></a></h3>
 <p><strong>Custom Login Information</strong> adds text to the login form, such as a legal notice. The login component sanitizes the content before rendering it as HTML. Use plain text or simple HTML and verify the result on the login page; do not rely on scripts or unsupported markup.</p>
 </section>
 <section id="restore-the-default-login-page">
-<h3><span class="section-number">20.4.4. </span>Restore the default login page<a class="headerlink" href="#restore-the-default-login-page" title="Link to this heading"></a></h3>
+<h3><span class="section-number">21.4.4. </span>Restore the default login page<a class="headerlink" href="#restore-the-default-login-page" title="Link to this heading"></a></h3>
 <p>Click <strong>Clear</strong> in <strong>Custom logo</strong> and empty <strong>Custom Login Information</strong> (<code class="docutils literal notranslate"><span class="pre">custom_login_info</span></code>) in <strong>Settings &gt; Platform gateway</strong>, then click <strong>Save platform gateway settings</strong>. An empty logo value restores the default platform login logo, and an empty notice removes the custom text. Reload the signed-out login page to check the result.</p>
 <p><strong>Revert all to default</strong> resets gateway settings beyond branding, so avoid it when you only intend to remove a logo or notice.</p>
 <img alt="Platform gateway login page with the default Koios Automation Platform logo." src="../_images/login-form.png" />
@@ -273,8 +274,8 @@
           
 
 <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="awx-manage.html" class="btn btn-neutral float-left" title="19. The awx-manage Utility" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="isolation_variables.html" class="btn btn-neutral float-right" title="21. Isolation functionality and variables" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="awx-manage.html" class="btn btn-neutral float-left" title="20. The awx-manage Utility" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="isolation_variables.html" class="btn btn-neutral float-right" title="22. Isolation functionality and variables" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

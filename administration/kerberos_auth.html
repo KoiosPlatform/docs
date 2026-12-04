@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>22. Kerberos Authentication for Windows Jobs &ndash; Koios Automation Platform</title>
+  <title>23. Kerberos Authentication for Windows Jobs &ndash; Koios Automation Platform</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=41de9001" />
       <link rel="stylesheet" type="text/css" href="../_static/css/ansible.css?v=5657ca2d" />
       <link rel="stylesheet" type="text/css" href="../_static/css/rtd-ethical-ads.css?v=289b023e" />
@@ -29,8 +29,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="23. Troubleshooting Automation Controller" href="troubleshooting.html" />
-    <link rel="prev" title="21. Isolation functionality and variables" href="isolation_variables.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+    <link rel="next" title="24. Troubleshooting Automation Controller" href="troubleshooting.html" />
+    <link rel="prev" title="22. Isolation functionality and variables" href="isolation_variables.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
 
 
 <script>
@@ -146,25 +146,26 @@
 <li class="toctree-l2"><a class="reference internal" href="metrics.html">13. Metrics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">14. Improving Automation Controller Performance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="secret_handling.html">15. Secret handling and connection security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">16. Proxy Support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">17. Backup and Restore</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">18. Security Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">19. The <em>awx-manage</em> Utility</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">20. Automation Controller Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">21. Isolation functionality and variables</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">22. Kerberos Authentication for Windows Jobs</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#prepare-the-execution-environment">22.1. Prepare the execution environment</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#configure-the-domain-inside-the-job-container">22.2. Configure the domain inside the job container</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#mount-configuration-in-a-container-group">22.2.1. Mount configuration in a container group</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html">16. Workload Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">17. Proxy Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">18. Backup and Restore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">19. Security Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">20. The <em>awx-manage</em> Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">21. Automation Controller Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">22. Isolation functionality and variables</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">23. Kerberos Authentication for Windows Jobs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prepare-the-execution-environment">23.1. Prepare the execution environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configure-the-domain-inside-the-job-container">23.2. Configure the domain inside the job container</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#mount-configuration-in-a-container-group">23.2.1. Mount configuration in a container group</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#configure-the-credential-and-inventory">22.3. Configure the credential and inventory</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#ticket-handling">22.4. Ticket handling</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#validate-with-a-windows-job">22.5. Validate with a Windows job</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configure-the-credential-and-inventory">23.3. Configure the credential and inventory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ticket-handling">23.4. Ticket handling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#validate-with-a-windows-job">23.5. Validate with a Windows job</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">23. Troubleshooting Automation Controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">24. Automation controller Tips and Tricks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">24. Troubleshooting Automation Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">25. Automation controller Tips and Tricks</a></li>
 </ul>
 </li>
 </ul>
@@ -195,7 +196,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Administering Koios Automation Platform Deployments</a></li>
-      <li class="breadcrumb-item active"><span class="section-number">22. </span>Kerberos Authentication for Windows Jobs</li>
+      <li class="breadcrumb-item active"><span class="section-number">23. </span>Kerberos Authentication for Windows Jobs</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -207,11 +208,11 @@
            <div itemprop="articleBody">
              
   <section id="kerberos-authentication-for-windows-jobs">
-<h1><span class="section-number">22. </span>Kerberos Authentication for Windows Jobs<a class="headerlink" href="#kerberos-authentication-for-windows-jobs" title="Link to this heading"></a></h1>
+<h1><span class="section-number">23. </span>Kerberos Authentication for Windows Jobs<a class="headerlink" href="#kerberos-authentication-for-windows-jobs" title="Link to this heading"></a></h1>
 <p id="index-0">Koios Automation Platform can run playbooks against domain-joined Windows hosts using Kerberos over WinRM. The Ansible connection plugin runs inside the job’s execution environment (EE), where it needs the Kerberos client, Python dependencies, domain configuration and network access to the domain services and Windows targets.</p>
 <p>This page describes authentication to managed Windows hosts. Configuring a Machine credential for a job does not configure Active Directory authentication for users signing in to the platform.</p>
 <section id="prepare-the-execution-environment">
-<h2><span class="section-number">22.1. </span>Prepare the execution environment<a class="headerlink" href="#prepare-the-execution-environment" title="Link to this heading"></a></h2>
+<h2><span class="section-number">23.1. </span>Prepare the execution environment<a class="headerlink" href="#prepare-the-execution-environment" title="Link to this heading"></a></h2>
 <p>The default Koios EE recipe includes <code class="docutils literal notranslate"><span class="pre">krb5-workstation</span></code> (which supplies <code class="docutils literal notranslate"><span class="pre">kinit</span></code>), <code class="docutils literal notranslate"><span class="pre">pykerberos</span></code>, <code class="docutils literal notranslate"><span class="pre">pywinrm[kerberos,credssp]</span></code>, <code class="docutils literal notranslate"><span class="pre">pexpect</span></code> and the <code class="docutils literal notranslate"><span class="pre">ansible.windows</span></code> collection. These dependencies do not supply your organization’s realm configuration, credentials or Windows WinRM configuration. Check the image selected for the job: a custom or minimal EE can have different contents.</p>
 <p>For an EE that lacks Kerberos support, build a custom image with:</p>
 <ul class="simple">
@@ -223,7 +224,7 @@
 <p>Install dependencies while building the EE, rather than in a running controller pod or on a Kubernetes node. Make configuration files readable by the non-root user of the job container and provide a writable temporary directory for ticket acquisition. See <a class="reference internal" href="../userguide/execution_environments.html#ug-execution-environments"><span class="std std-ref">Execution Environments</span></a> for registering the image and selecting it in the job template’s <strong>Execution environment</strong> field.</p>
 </section>
 <section id="configure-the-domain-inside-the-job-container">
-<h2><span class="section-number">22.2. </span>Configure the domain inside the job container<a class="headerlink" href="#configure-the-domain-inside-the-job-container" title="Link to this heading"></a></h2>
+<h2><span class="section-number">23.2. </span>Configure the domain inside the job container<a class="headerlink" href="#configure-the-domain-inside-the-job-container" title="Link to this heading"></a></h2>
 <p>Work with the directory and cluster administrators to ensure that:</p>
 <ul class="simple">
 <li><p>The Windows target has a WinRM listener and permits the domain account to connect and run the required commands.</p></li>
@@ -249,7 +250,7 @@
 </div>
 <p>You can include this non-secret configuration in a custom EE image. For container groups, you can instead mount it from a ConfigMap into each job pod, as described below. Editing a file in a running controller pod does not configure independent job pods and does not survive operator reconciliation or pod replacement.</p>
 <section id="mount-configuration-in-a-container-group">
-<h3><span class="section-number">22.2.1. </span>Mount configuration in a container group<a class="headerlink" href="#mount-configuration-in-a-container-group" title="Link to this heading"></a></h3>
+<h3><span class="section-number">23.2.1. </span>Mount configuration in a container group<a class="headerlink" href="#mount-configuration-in-a-container-group" title="Link to this heading"></a></h3>
 <p>Have the cluster administrator provision a ConfigMap named <code class="docutils literal notranslate"><span class="pre">winrm-kerberos-config</span></code> with a <code class="docutils literal notranslate"><span class="pre">krb5.conf</span></code> data key containing the configuration above, in the namespace where the container group creates job pods. Keep passwords, keytabs and ticket caches out of this ConfigMap.</p>
 <p>Open <strong>Automation Execution &gt; Infrastructure &gt; Instance Groups</strong> and configure the container group using <strong>Customize pod spec</strong> and <strong>Pod spec override</strong>. Add the following volume and mount to the existing pod specification, preserving the other settings and keeping the <code class="docutils literal notranslate"><span class="pre">worker</span></code> container first:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">spec</span><span class="p">:</span>
@@ -277,7 +278,7 @@
 </section>
 </section>
 <section id="configure-the-credential-and-inventory">
-<h2><span class="section-number">22.3. </span>Configure the credential and inventory<a class="headerlink" href="#configure-the-credential-and-inventory" title="Link to this heading"></a></h2>
+<h2><span class="section-number">23.3. </span>Configure the credential and inventory<a class="headerlink" href="#configure-the-credential-and-inventory" title="Link to this heading"></a></h2>
 <p>Create a credential with <strong>Credential type</strong> set to <strong>Machine</strong>. Set <strong>Username</strong> to the domain principal, for example <code class="docutils literal notranslate"><span class="pre">automation-user&#64;EXAMPLE.COM</span></code>, and supply its <strong>Password</strong> through the credential. Select this credential in the job template. See <a class="reference internal" href="../userguide/credentials.html#ug-credentials-add"><span class="std std-ref">Add a New Credential</span></a>.</p>
 <p>Create an inventory group named <code class="docutils literal notranslate"><span class="pre">windows</span></code> and add the target host, for example <code class="docutils literal notranslate"><span class="pre">win01.example.com</span></code>. Set these group variables for a WinRM HTTPS listener on port 5986:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">ansible_connection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">winrm</span>
@@ -292,13 +293,13 @@
 <p>Keep the password in the Machine credential, not in inventory variables or the playbook. Avoid setting <code class="docutils literal notranslate"><span class="pre">ansible_user</span></code> or <code class="docutils literal notranslate"><span class="pre">ansible_password</span></code> in inventory when relying on the Machine credential, because Ansible variables can override the credential’s connection values.</p>
 </section>
 <section id="ticket-handling">
-<h2><span class="section-number">22.4. </span>Ticket handling<a class="headerlink" href="#ticket-handling" title="Link to this heading"></a></h2>
+<h2><span class="section-number">23.4. </span>Ticket handling<a class="headerlink" href="#ticket-handling" title="Link to this heading"></a></h2>
 <p>In <code class="docutils literal notranslate"><span class="pre">managed</span></code> mode, Ansible uses the supplied username and password to obtain a ticket with <code class="docutils literal notranslate"><span class="pre">kinit</span></code> inside the EE and uses a temporary credential cache for the WinRM connection. The binary must be available in that container. If a custom image puts it elsewhere, set <code class="docutils literal notranslate"><span class="pre">ansible_winrm_kinit_cmd</span></code> to the absolute path of an MIT Kerberos-compatible executable inside the EE.</p>
 <p>Do not generate a ticket as the <code class="docutils literal notranslate"><span class="pre">awx</span></code> user on a server and expect jobs to inherit it. A Machine credential supplies connection credentials; it does not import a host’s existing ticket cache into job containers.</p>
 <p>Setting <code class="docutils literal notranslate"><span class="pre">ansible_winrm_kinit_mode:</span> <span class="pre">manual</span></code> disables automatic acquisition. Use it only with a separately designed process that supplies a valid ticket cache inside each job’s EE and manages its permissions, lifetime and cleanup. Merely changing the variable does not create or mount a ticket. Do not share a writable ticket cache between unrelated jobs.</p>
 </section>
 <section id="validate-with-a-windows-job">
-<h2><span class="section-number">22.5. </span>Validate with a Windows job<a class="headerlink" href="#validate-with-a-windows-job" title="Link to this heading"></a></h2>
+<h2><span class="section-number">23.5. </span>Validate with a Windows job<a class="headerlink" href="#validate-with-a-windows-job" title="Link to this heading"></a></h2>
 <p>Add a small test playbook to the project selected by the job template:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Verify Windows Kerberos connectivity</span>
 <span class="w">  </span><span class="nt">hosts</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">windows</span>
@@ -327,8 +328,8 @@
           
 
 <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="isolation_variables.html" class="btn btn-neutral float-left" title="21. Isolation functionality and variables" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="troubleshooting.html" class="btn btn-neutral float-right" title="23. Troubleshooting Automation Controller" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="isolation_variables.html" class="btn btn-neutral float-left" title="22. Isolation functionality and variables" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="troubleshooting.html" class="btn btn-neutral float-right" title="24. Troubleshooting Automation Controller" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

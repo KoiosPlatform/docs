@@ -146,15 +146,16 @@
 <li class="toctree-l2"><a class="reference internal" href="metrics.html">13. Metrics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">14. Improving Automation Controller Performance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="secret_handling.html">15. Secret handling and connection security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">16. Proxy Support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">17. Backup and Restore</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">18. Security Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">19. The <em>awx-manage</em> Utility</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">20. Automation Controller Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">21. Isolation functionality and variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">22. Kerberos Authentication for Windows Jobs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">23. Troubleshooting Automation Controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">24. Automation controller Tips and Tricks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html">16. Workload Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">17. Proxy Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">18. Backup and Restore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">19. Security Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">20. The <em>awx-manage</em> Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">21. Automation Controller Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">22. Isolation functionality and variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">23. Kerberos Authentication for Windows Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">24. Troubleshooting Automation Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">25. Automation controller Tips and Tricks</a></li>
 </ul>
 </li>
 </ul>
@@ -279,79 +280,89 @@ Likewise content in this guide can be removed or replaced if it applies to funct
 <li class="toctree-l2"><a class="reference internal" href="secret_handling.html#connection-security">15.2. Connection Security</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="proxy_support.html">16. Proxy Support</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#remote-host-headers">16.1. Remote Host Headers</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#proxy-ip-allowed-list">16.2. Proxy IP Allowed List</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#preserving-the-client-address">16.3. Preserving the Client Address</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#security-considerations">16.4. Security Considerations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="workload_identity.html">16. Workload Identity</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html#turning-it-on">16.1. Turning it on</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html#setting-up-hashicorp-vault">16.2. Setting up HashiCorp Vault</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html#claims">16.3. Claims</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html#testing-a-credential">16.4. Testing a credential</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html#security-notes">16.5. Security notes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html#limitations">16.6. Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html#coming-from-red-hat-ansible-automation-platform">16.7. Coming from Red Hat Ansible Automation Platform</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="backup_restore.html">17. Backup and Restore</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="backup_restore.html#backing-up">17.1. Backing up</a></li>
-<li class="toctree-l2"><a class="reference internal" href="backup_restore.html#restoring">17.2. Restoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="proxy_support.html">17. Proxy Support</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#remote-host-headers">17.1. Remote Host Headers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#proxy-ip-allowed-list">17.2. Proxy IP Allowed List</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#preserving-the-client-address">17.3. Preserving the Client Address</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html#security-considerations">17.4. Security Considerations</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="security_best_practices.html">18. Security Best Practices</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html#understand-the-architecture-of-ansible-and-automation-controller">18.1. Understand the architecture of Ansible and automation controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html#granting-access">18.2. Granting access</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html#available-resources">18.3. Available resources</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backup_restore.html">18. Backup and Restore</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="backup_restore.html#backing-up">18.1. Backing up</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backup_restore.html#restoring">18.2. Restoring</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="awx-manage.html">19. The <em>awx-manage</em> Utility</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#inventory-import">19.1. Inventory Import</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#cleanup-of-old-data">19.2. Cleanup of old data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#cluster-management">19.3. Cluster management</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#token-and-session-management">19.4. Token and session management</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#host-metrics">19.5. Host metrics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="security_best_practices.html">19. Security Best Practices</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html#understand-the-architecture-of-ansible-and-automation-controller">19.1. Understand the architecture of Ansible and automation controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html#granting-access">19.2. Granting access</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html#available-resources">19.3. Available resources</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="configure_koios.html">20. Automation Controller Configuration</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#authentication">20.1. Authentication</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#job-settings">20.2. Job Settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#system-settings">20.3. System Settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#user-interface">20.4. User Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="awx-manage.html">20. The <em>awx-manage</em> Utility</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#inventory-import">20.1. Inventory Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#cleanup-of-old-data">20.2. Cleanup of old data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#cluster-management">20.3. Cluster management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#token-and-session-management">20.4. Token and session management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html#host-metrics">20.5. Host metrics</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="isolation_variables.html">21. Isolation functionality and variables</a></li>
-<li class="toctree-l1"><a class="reference internal" href="kerberos_auth.html">22. Kerberos Authentication for Windows Jobs</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#prepare-the-execution-environment">22.1. Prepare the execution environment</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#configure-the-domain-inside-the-job-container">22.2. Configure the domain inside the job container</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#configure-the-credential-and-inventory">22.3. Configure the credential and inventory</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#ticket-handling">22.4. Ticket handling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#validate-with-a-windows-job">22.5. Validate with a Windows job</a></li>
+<li class="toctree-l1"><a class="reference internal" href="configure_koios.html">21. Automation Controller Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#authentication">21.1. Authentication</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#job-settings">21.2. Job Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#system-settings">21.3. System Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html#user-interface">21.4. User Interface</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">23. Troubleshooting Automation Controller</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#troubleshooting-settings">23.1. Troubleshooting settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#deployment-managed-settings">23.2. Deployment-managed settings</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#collect-diagnostic-information">23.3. Collect diagnostic information</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#connection-failures">23.4. Connection failures</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#login-and-tls-failures">23.5. Login and TLS failures</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#playbook-failures-and-missing-playbooks">23.6. Playbook failures and missing playbooks</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#jobs-that-remain-pending-or-waiting">23.7. Jobs that remain pending or waiting</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#cancel-a-job">23.8. Cancel a job</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#external-databases">23.9. External databases</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#cloud-inventories-and-private-addresses">23.10. Cloud inventories and private addresses</a></li>
+<li class="toctree-l1"><a class="reference internal" href="isolation_variables.html">22. Isolation functionality and variables</a></li>
+<li class="toctree-l1"><a class="reference internal" href="kerberos_auth.html">23. Kerberos Authentication for Windows Jobs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#prepare-the-execution-environment">23.1. Prepare the execution environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#configure-the-domain-inside-the-job-container">23.2. Configure the domain inside the job container</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#configure-the-credential-and-inventory">23.3. Configure the credential and inventory</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#ticket-handling">23.4. Ticket handling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html#validate-with-a-windows-job">23.5. Validate with a Windows job</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="tipsandtricks.html">24. Automation controller Tips and Tricks</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-the-automation-controller-cli-tool">24.1. Using the automation controller CLI Tool</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#changing-the-admin-password">24.2. Changing the Admin Password</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#creating-an-admin-from-the-command-line">24.3. Creating an Admin from the Command Line</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#setting-up-a-jump-host-to-use-with-automation-controller">24.4. Setting up a jump host to use with automation controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#view-ansible-outputs-for-json-commands-when-using-automation-controller">24.5. View Ansible outputs for JSON commands when using automation controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#locate-and-configure-the-ansible-configuration-file">24.6. Locate and configure the Ansible configuration file</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#view-a-listing-of-all-ansible-variables">24.7. View a listing of all ansible_ variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#the-allow-jinja-in-extra-vars-variable">24.8. The ALLOW_JINJA_IN_EXTRA_VARS variable</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-execution-environments">24.9. Using execution environments</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#configuring-the-public-url-for-notifications">24.10. Configuring the public URL for notifications</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#launching-jobs-with-curl">24.11. Launching Jobs with curl</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#dynamic-inventory-and-private-ip-addresses">24.12. Dynamic Inventory and private IP addresses</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#filtering-instances-returned-by-the-dynamic-inventory-sources-in-automation-controller">24.13. Filtering instances returned by the dynamic inventory sources in automation controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-an-unreleased-module-from-ansible-source-with-automation-controller">24.14. Using an unreleased module from Ansible source with automation controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-callback-plugins-with-automation-controller">24.15. Using callback plugins with automation controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#connecting-to-windows-with-winrm">24.16. Connecting to Windows with winrm</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#importing-existing-inventory-files-and-host-group-vars-into-automation-controller">24.17. Importing existing inventory files and host/group vars into automation controller</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">24. Troubleshooting Automation Controller</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#troubleshooting-settings">24.1. Troubleshooting settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#deployment-managed-settings">24.2. Deployment-managed settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#collect-diagnostic-information">24.3. Collect diagnostic information</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#connection-failures">24.4. Connection failures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#login-and-tls-failures">24.5. Login and TLS failures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#playbook-failures-and-missing-playbooks">24.6. Playbook failures and missing playbooks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#jobs-that-remain-pending-or-waiting">24.7. Jobs that remain pending or waiting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#cancel-a-job">24.8. Cancel a job</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#external-databases">24.9. External databases</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#cloud-inventories-and-private-addresses">24.10. Cloud inventories and private addresses</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="tipsandtricks.html">25. Automation controller Tips and Tricks</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-the-automation-controller-cli-tool">25.1. Using the automation controller CLI Tool</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#changing-the-admin-password">25.2. Changing the Admin Password</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#creating-an-admin-from-the-command-line">25.3. Creating an Admin from the Command Line</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#setting-up-a-jump-host-to-use-with-automation-controller">25.4. Setting up a jump host to use with automation controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#view-ansible-outputs-for-json-commands-when-using-automation-controller">25.5. View Ansible outputs for JSON commands when using automation controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#locate-and-configure-the-ansible-configuration-file">25.6. Locate and configure the Ansible configuration file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#view-a-listing-of-all-ansible-variables">25.7. View a listing of all ansible_ variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#the-allow-jinja-in-extra-vars-variable">25.8. The ALLOW_JINJA_IN_EXTRA_VARS variable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-execution-environments">25.9. Using execution environments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#configuring-the-public-url-for-notifications">25.10. Configuring the public URL for notifications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#launching-jobs-with-curl">25.11. Launching Jobs with curl</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#dynamic-inventory-and-private-ip-addresses">25.12. Dynamic Inventory and private IP addresses</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#filtering-instances-returned-by-the-dynamic-inventory-sources-in-automation-controller">25.13. Filtering instances returned by the dynamic inventory sources in automation controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-an-unreleased-module-from-ansible-source-with-automation-controller">25.14. Using an unreleased module from Ansible source with automation controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#using-callback-plugins-with-automation-controller">25.15. Using callback plugins with automation controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#connecting-to-windows-with-winrm">25.16. Connecting to Windows with winrm</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html#importing-existing-inventory-files-and-host-group-vars-into-automation-controller">25.17. Importing existing inventory files and host/group vars into automation controller</a></li>
 </ul>
 </li>
 </ul>

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>19. The awx-manage Utility &ndash; Koios Automation Platform</title>
+  <title>20. The awx-manage Utility &ndash; Koios Automation Platform</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=41de9001" />
       <link rel="stylesheet" type="text/css" href="../_static/css/ansible.css?v=5657ca2d" />
       <link rel="stylesheet" type="text/css" href="../_static/css/rtd-ethical-ads.css?v=289b023e" />
@@ -29,8 +29,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="20. Automation Controller Configuration" href="configure_koios.html" />
-    <link rel="prev" title="18. Security Best Practices" href="security_best_practices.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+    <link rel="next" title="21. Automation Controller Configuration" href="configure_koios.html" />
+    <link rel="prev" title="19. Security Best Practices" href="security_best_practices.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
 
 
 <script>
@@ -146,22 +146,23 @@
 <li class="toctree-l2"><a class="reference internal" href="metrics.html">13. Metrics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">14. Improving Automation Controller Performance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="secret_handling.html">15. Secret handling and connection security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">16. Proxy Support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">17. Backup and Restore</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">18. Security Best Practices</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">19. The <em>awx-manage</em> Utility</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#inventory-import">19.1. Inventory Import</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#cleanup-of-old-data">19.2. Cleanup of old data</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#cluster-management">19.3. Cluster management</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#token-and-session-management">19.4. Token and session management</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#host-metrics">19.5. Host metrics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html">16. Workload Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">17. Proxy Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">18. Backup and Restore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">19. Security Best Practices</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">20. The <em>awx-manage</em> Utility</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#inventory-import">20.1. Inventory Import</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cleanup-of-old-data">20.2. Cleanup of old data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cluster-management">20.3. Cluster management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#token-and-session-management">20.4. Token and session management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#host-metrics">20.5. Host metrics</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">20. Automation Controller Configuration</a></li>
-<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">21. Isolation functionality and variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">22. Kerberos Authentication for Windows Jobs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">23. Troubleshooting Automation Controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">24. Automation controller Tips and Tricks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">21. Automation Controller Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="isolation_variables.html">22. Isolation functionality and variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">23. Kerberos Authentication for Windows Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">24. Troubleshooting Automation Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">25. Automation controller Tips and Tricks</a></li>
 </ul>
 </li>
 </ul>
@@ -192,7 +193,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Administering Koios Automation Platform Deployments</a></li>
-      <li class="breadcrumb-item active"><span class="section-number">19. </span>The <em>awx-manage</em> Utility</li>
+      <li class="breadcrumb-item active"><span class="section-number">20. </span>The <em>awx-manage</em> Utility</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -204,7 +205,7 @@
            <div itemprop="articleBody">
              
   <section id="the-awx-manage-utility">
-<span id="ag-manage-utility"></span><h1><span class="section-number">19. </span>The <em>awx-manage</em> Utility<a class="headerlink" href="#the-awx-manage-utility" title="Link to this heading"></a></h1>
+<span id="ag-manage-utility"></span><h1><span class="section-number">20. </span>The <em>awx-manage</em> Utility<a class="headerlink" href="#the-awx-manage-utility" title="Link to this heading"></a></h1>
 <p id="index-0">The <code class="docutils literal notranslate"><span class="pre">awx-manage</span></code> utility performs advanced automation controller maintenance. It is installed in
 the controller image, not on the administrator’s workstation or the Kubernetes node. Prefer the
 UI, API and <a class="reference internal" href="management_jobs.html#ag-management-jobs"><span class="std std-ref">management jobs</span></a> for routine work.</p>
@@ -227,7 +228,7 @@ scope and take a backup before maintenance; see <a class="reference internal" hr
 an automation job as a replacement for the platform API.</p>
 </div>
 <section id="inventory-import">
-<h2><span class="section-number">19.1. </span>Inventory Import<a class="headerlink" href="#inventory-import" title="Link to this heading"></a></h2>
+<h2><span class="section-number">20.1. </span>Inventory Import<a class="headerlink" href="#inventory-import" title="Link to this heading"></a></h2>
 <p id="index-1">For normal inventory synchronization, use an inventory source backed by a project; see <a class="reference internal" href="scm-inv-source.html#ag-inv-import"><span class="std std-ref">Inventory File Importing</span></a>. Direct <code class="docutils literal notranslate"><span class="pre">inventory_import</span></code> is an advanced alternative for a file or directory already available to the controller task container.</p>
 <p>To use <code class="docutils literal notranslate"><span class="pre">awx-manage</span></code> properly, you must first create an inventory in automation controller to use as the destination for the import.</p>
 <p>The source path is inside the task container, not on the workstation that runs <code class="docutils literal notranslate"><span class="pre">kubectl</span></code>. Use an existing mounted inventory file or directory and verify its permissions; do not assume the example path exists or that a file copied into an ephemeral pod will persist.</p>
@@ -250,7 +251,7 @@ an automation job as a replacement for the platform API.</p>
 </div>
 </section>
 <section id="cleanup-of-old-data">
-<h2><span class="section-number">19.2. </span>Cleanup of old data<a class="headerlink" href="#cleanup-of-old-data" title="Link to this heading"></a></h2>
+<h2><span class="section-number">20.2. </span>Cleanup of old data<a class="headerlink" href="#cleanup-of-old-data" title="Link to this heading"></a></h2>
 <p id="index-2"><code class="docutils literal notranslate"><span class="pre">awx-manage</span></code> has a variety of commands used to clean old data from automation controller. The automation controller administrators can use the Management Jobs interface for access or use the command line.</p>
 <div class="highlight-YAML+Jinja notranslate"><div class="highlight"><pre><span></span><span class="l l-Scalar l-Scalar-Plain">kubectl --context &lt;context&gt; -n &lt;namespace&gt; exec deploy/&lt;controller&gt;-task \</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">-c &lt;controller&gt;-task -- awx-manage cleanup_jobs --help</span>
@@ -264,13 +265,13 @@ an automation job as a replacement for the platform API.</p>
 <p>The cleanup operation permanently deletes <a class="reference internal" href="../userguide/main_menu.html#ug-activitystreams"><span class="std std-ref">Activity Stream</span></a> data older than the specified retention period; the example above only displays help.</p>
 </section>
 <section id="cluster-management">
-<h2><span class="section-number">19.3. </span>Cluster management<a class="headerlink" href="#cluster-management" title="Link to this heading"></a></h2>
+<h2><span class="section-number">20.3. </span>Cluster management<a class="headerlink" href="#cluster-management" title="Link to this heading"></a></h2>
 <p id="index-3">Configure controller replicas and placement through <code class="docutils literal notranslate"><span class="pre">KoiosPlatform</span></code>; see <a class="reference internal" href="clustering.html#ag-clustering"><span class="std std-ref">Clustering</span></a>.
 Manage external execution nodes through the platform’s Instances interface. Do not use internal
 instance-provisioning commands to manage pods owned by the operator.</p>
 </section>
 <section id="token-and-session-management">
-<span id="ag-token-utility"></span><h2><span class="section-number">19.4. </span>Token and session management<a class="headerlink" href="#token-and-session-management" title="Link to this heading"></a></h2>
+<span id="ag-token-utility"></span><h2><span class="section-number">20.4. </span>Token and session management<a class="headerlink" href="#token-and-session-management" title="Link to this heading"></a></h2>
 <p id="index-4">Users log in to Koios Automation Platform through the platform gateway, and the gateway owns their
 sessions and OAuth2 tokens. <code class="docutils literal notranslate"><span class="pre">awx-manage</span></code> does not manage them: the controller commands
 <code class="docutils literal notranslate"><span class="pre">expire_sessions</span></code> and <code class="docutils literal notranslate"><span class="pre">cleanup_sessions</span></code> only act on sessions of the controller itself, not on
@@ -297,7 +298,7 @@ limits how many a user may have; both are gateway settings (see <a class="refere
 <code class="docutils literal notranslate"><span class="pre">aap-gateway-manage</span> <span class="pre">clearsessions</span></code> deletes expired sessions from the session store.</p>
 </section>
 <section id="host-metrics">
-<h2><span class="section-number">19.5. </span>Host metrics<a class="headerlink" href="#host-metrics" title="Link to this heading"></a></h2>
+<h2><span class="section-number">20.5. </span>Host metrics<a class="headerlink" href="#host-metrics" title="Link to this heading"></a></h2>
 <p id="index-5">To collect usage information about unique hosts automated across a time period, use this command:</p>
 <div class="highlight-YAML+Jinja notranslate"><div class="highlight"><pre><span></span><span class="l l-Scalar l-Scalar-Plain">kubectl --context &lt;context&gt; -n &lt;namespace&gt; exec deploy/&lt;controller&gt;-task \</span>
 <span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">-c &lt;controller&gt;-task -- awx-manage host_metric \</span>
@@ -314,8 +315,8 @@ limits how many a user may have; both are gateway settings (see <a class="refere
           
 
 <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="security_best_practices.html" class="btn btn-neutral float-left" title="18. Security Best Practices" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="configure_koios.html" class="btn btn-neutral float-right" title="20. Automation Controller Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="security_best_practices.html" class="btn btn-neutral float-left" title="19. Security Best Practices" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="configure_koios.html" class="btn btn-neutral float-right" title="21. Automation Controller Configuration" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

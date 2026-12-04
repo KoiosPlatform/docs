@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>21. Isolation functionality and variables &ndash; Koios Automation Platform</title>
+  <title>22. Isolation functionality and variables &ndash; Koios Automation Platform</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=41de9001" />
       <link rel="stylesheet" type="text/css" href="../_static/css/ansible.css?v=5657ca2d" />
       <link rel="stylesheet" type="text/css" href="../_static/css/rtd-ethical-ads.css?v=289b023e" />
@@ -29,8 +29,8 @@
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="22. Kerberos Authentication for Windows Jobs" href="kerberos_auth.html" />
-    <link rel="prev" title="20. Automation Controller Configuration" href="configure_koios.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
+    <link rel="next" title="23. Kerberos Authentication for Windows Jobs" href="kerberos_auth.html" />
+    <link rel="prev" title="21. Automation Controller Configuration" href="configure_koios.html" /><!-- extra head elements for Ansible beyond RTD Sphinx Theme -->
 
 
 <script>
@@ -146,15 +146,16 @@
 <li class="toctree-l2"><a class="reference internal" href="metrics.html">13. Metrics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="performance.html">14. Improving Automation Controller Performance</a></li>
 <li class="toctree-l2"><a class="reference internal" href="secret_handling.html">15. Secret handling and connection security</a></li>
-<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">16. Proxy Support</a></li>
-<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">17. Backup and Restore</a></li>
-<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">18. Security Best Practices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">19. The <em>awx-manage</em> Utility</a></li>
-<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">20. Automation Controller Configuration</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">21. Isolation functionality and variables</a></li>
-<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">22. Kerberos Authentication for Windows Jobs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">23. Troubleshooting Automation Controller</a></li>
-<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">24. Automation controller Tips and Tricks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="workload_identity.html">16. Workload Identity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="proxy_support.html">17. Proxy Support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="backup_restore.html">18. Backup and Restore</a></li>
+<li class="toctree-l2"><a class="reference internal" href="security_best_practices.html">19. Security Best Practices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="awx-manage.html">20. The <em>awx-manage</em> Utility</a></li>
+<li class="toctree-l2"><a class="reference internal" href="configure_koios.html">21. Automation Controller Configuration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">22. Isolation functionality and variables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="kerberos_auth.html">23. Kerberos Authentication for Windows Jobs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">24. Troubleshooting Automation Controller</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tipsandtricks.html">25. Automation controller Tips and Tricks</a></li>
 </ul>
 </li>
 </ul>
@@ -185,7 +186,7 @@
   <ul class="wy-breadcrumbs">
       <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
           <li class="breadcrumb-item"><a href="index.html">Administering Koios Automation Platform Deployments</a></li>
-      <li class="breadcrumb-item active"><span class="section-number">21. </span>Isolation functionality and variables</li>
+      <li class="breadcrumb-item active"><span class="section-number">22. </span>Isolation functionality and variables</li>
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul>
@@ -197,7 +198,7 @@
            <div itemprop="articleBody">
              
   <section id="isolation-functionality-and-variables">
-<span id="ag-isolation-variables"></span><h1><span class="section-number">21. </span>Isolation functionality and variables<a class="headerlink" href="#isolation-functionality-and-variables" title="Link to this heading"></a></h1>
+<span id="ag-isolation-variables"></span><h1><span class="section-number">22. </span>Isolation functionality and variables<a class="headerlink" href="#isolation-functionality-and-variables" title="Link to this heading"></a></h1>
 <p id="index-0">Automation controller runs jobs in execution environments, with project content, inventory and the credential data needed for the run. This isolates execution from the controller host; it does not restrict a playbook to reading only its project directory.</p>
 <p>The job staging directory defaults to <code class="docutils literal notranslate"><span class="pre">/tmp</span></code>. Configure <strong>Job execution path</strong> in <strong>Settings &gt; Automation Execution &gt; Job</strong>, or <code class="docutils literal notranslate"><span class="pre">AWX_ISOLATION_BASE_PATH</span></code> in <code class="docutils literal notranslate"><span class="pre">/api/controller/v2/settings/jobs/</span></code>, to change that base path on the execution host. For example:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">AWX_ISOLATION_BASE_PATH</span> <span class="o">=</span> <span class="s2">"/opt/tmp"</span>
@@ -219,8 +220,8 @@
           
 
 <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="configure_koios.html" class="btn btn-neutral float-left" title="20. Automation Controller Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="kerberos_auth.html" class="btn btn-neutral float-right" title="22. Kerberos Authentication for Windows Jobs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="configure_koios.html" class="btn btn-neutral float-left" title="21. Automation Controller Configuration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="kerberos_auth.html" class="btn btn-neutral float-right" title="23. Kerberos Authentication for Windows Jobs" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
