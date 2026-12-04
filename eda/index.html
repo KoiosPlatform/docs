@@ -277,7 +277,7 @@ Platform deployment. Select the credential in the activation’s <strong>Credent
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Red Hat Ansible Automation Platform</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">https://&lt;platform&gt;/api/controller/</span></code>, including the controller path. An administrator can use <code class="docutils literal notranslate"><span class="pre">http://&lt;platform&gt;-gateway/api/controller/</span></code> for in-cluster access when appropriate for the deployment.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">https://&lt;platform&gt;/api/controller/</span></code>, including the controller path. An administrator can use <code class="docutils literal notranslate"><span class="pre">http://&lt;platform&gt;/api/controller/</span></code> (the gateway Service, named after the KoiosPlatform) for in-cluster access when appropriate for the deployment.</p></td>
 </tr>
 <tr class="row-odd"><td><p>Username and Password, or OAuth Token</p></td>
 <td><p>A platform user or its token with permission to launch the target job template. Use one authentication method; see <a class="reference internal" href="../access/tokens.html"><span class="std std-doc">Tokens</span></a>.</p></td>
