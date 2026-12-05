@@ -148,6 +148,7 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="#upgrading-from-2026-12-1">Upgrading from 2026.12.1</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-over-an-earlier-2026-12-2-build">Installing over an earlier 2026.12.2 build</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#images">Images</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#validated">Validated</a></li>
 </ul>
@@ -205,11 +206,15 @@
 <section id="koios-automation-platform-2026-12-2-release-notes">
 <h1>Koios Automation Platform 2026.12.2 — release notes<a class="headerlink" href="#koios-automation-platform-2026-12-2-release-notes" title="Link to this heading"></a></h1>
 <p>Published 2026-12-05 in the private registry <code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform</span></code>. Catalog:
-<code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform/koios-operator-catalog&#64;sha256:c4828acabed13754bdfd789045bc4e5e05a39e12c76acde21e843ac3c3c1d083</span></code>
+<code class="docutils literal notranslate"><span class="pre">ghcr.io/koiosplatform/koios-operator-catalog&#64;sha256:866c575c10e8f330cadb759516d169afe59d6c41de665aa0c014e70ea19a39b2</span></code>
 (see <a class="reference internal" href="../../install/openshift.html"><span class="std std-doc">olm-install.md</span></a>).</p>
 <p>Patch release of the December channels: workload identity works with HashiCorp Vault’s OIDC discovery and is turned
 on with a single field, every image is rebuilt, several base images and components are updated, and Receptor is
 updated to 1.6.11.</p>
+<p>This build replaces an earlier 2026.12.2 build published the same day (catalog <code class="docutils literal notranslate"><span class="pre">c4828aca…</span></code>), whose Koios Assistant
+documentation index did not include these release notes. It also takes the Valkey 8.1.12 base image that the Valkey
+project published again after the first build. If you installed the earlier build, see
+<a class="reference internal" href="#installing-over-an-earlier-2026-12-2-build">Installing over an earlier 2026.12.2 build</a>.</p>
 <section id="changes">
 <h2>Changes<a class="headerlink" href="#changes" title="Link to this heading"></a></h2>
 <section id="workload-identity">
@@ -242,11 +247,11 @@ platform and of Vault.</p>
 <section id="base-images-and-components">
 <h3>Base images and components<a class="headerlink" href="#base-images-and-components" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p>Every image is rebuilt from the same upstream sources as 2026.12.1. The images built on Rocky Linux 9 and the Red
+<li><p>Compared with 2026.12.1, every image is rebuilt from the same upstream sources. The images built on Rocky Linux 9 and the Red
 Hat Universal Base Image 9 (automation controller, the platform gateway, the web UI, Event-Driven Ansible, the
 decision environment, automation hub and PostgreSQL) use refreshed base images and the operating system packages
 of the 9.9 update.</p></li>
-<li><p>Valkey 8.1.12 (from 8.1.11).</p></li>
+<li><p>Valkey 8.1.12 (from 8.1.11), on the latest published 8.1.12 base image.</p></li>
 <li><p>Receptor 1.6.11 (from 1.6.9) in the execution environment, built with Go 1.26.11.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">init-projects</span></code> container, used on Kubernetes with <code class="docutils literal notranslate"><span class="pre">projects_persistence:</span> <span class="pre">true</span></code>, now uses a Rocky Linux 9 image
 pinned by digest instead of a CentOS Stream 9 image referenced by tag. It still only sets the permissions of the
@@ -255,7 +260,9 @@ projects volume.</p></li>
 </section>
 <section id="koios-assistant-documentation-index">
 <h3>Koios Assistant documentation index<a class="headerlink" href="#koios-assistant-documentation-index" title="Link to this heading"></a></h3>
-<p>The assistant’s index includes the updated Workload Identity page.</p>
+<p>The assistant’s index includes the updated Workload Identity page and these release notes. The index is built while
+the release is prepared, so its copy of the Releases page shows 2026.12.2 as being prepared, without its catalog. To
+know the installed version, check the platform (for example <strong>About</strong>).</p>
 </section>
 </section>
 <section id="upgrading-from-2026-12-1">
@@ -288,32 +295,54 @@ remove the database or any volume.</p>
 <code class="docutils literal notranslate"><span class="pre">spec.feature_flags</span></code>. To turn workload identity off, set the flag to <code class="docutils literal notranslate"><span class="pre">false</span></code> rather than deleting it: the gateway
 keeps the last value it was given.</p>
 </section>
+<section id="installing-over-an-earlier-2026-12-2-build">
+<h2>Installing over an earlier 2026.12.2 build<a class="headerlink" href="#installing-over-an-earlier-2026-12-2-build" title="Link to this heading"></a></h2>
+<p>OLM does not reinstall a version that is already installed. With OLM, update the CatalogSource to the catalog in
+<a class="reference internal" href="../../install/openshift.html"><span class="std std-doc">olm-install.md</span></a>, delete the <code class="docutils literal notranslate"><span class="pre">koios-operator.v2026.12.2…</span></code> CSV and, if OLM does not install it again
+within a few minutes, delete and recreate the Subscription with the same specification. The platform, its custom
+resources and its data are kept. With the release manifests, get the installer again (an existing checkout keeps the
+earlier build’s <code class="docutils literal notranslate"><span class="pre">2026.12.2</span></code> tag: run <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span> <span class="pre">--tags</span> <span class="pre">--force</span></code> and then <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">2026.12.2</span></code>, after keeping any
+local changes, or clone again) and apply the manifests again.</p>
+</section>
 <section id="images">
 <h2>Images<a class="headerlink" href="#images" title="Link to this heading"></a></h2>
-<p>Rebuilt: all operands and the five operators. Every image is referenced by digest in the bundle and in
+<p>Compared with 2026.12.1, every operand and the five operators are rebuilt. Every image is referenced by digest in the bundle and in
 <code class="docutils literal notranslate"><span class="pre">koios-installer</span></code>; the full list is in the release manifest. We compared the operating system, Python and Node
 package lists of every image with those of 2026.12.1: the only package removed is <code class="docutils literal notranslate"><span class="pre">yajl</span></code> in automation hub, a JSON
-library that no installed package requires.</p>
+library that no installed package requires. This build rebuilds automation controller, the platform gateway, the web
+UI, the execution environment, Valkey, Envoy, the Koios Assistant images and the gateway, controller and assistant
+operators again, and keeps the other images of the earlier 2026.12.2 build; compared with that build, no package was
+removed.</p>
 </section>
 <section id="validated">
 <h2>Validated<a class="headerlink" href="#validated" title="Link to this heading"></a></h2>
-<p>With the published catalog and images (2026-12-05):</p>
+<p>This build, with the published catalog and images (2026-12-05):</p>
 <ul class="simple">
-<li><p>OpenShift (single-node lab): upgrade from 2026.12.1 through OLM by updating the CatalogSource; the CSV reached
-<code class="docutils literal notranslate"><span class="pre">Succeeded</span></code> with the five operators by digest. PostgreSQL did not fit on the node during the upgrade, as described
-above, and the platform reconciled to 2026.12.2 after scaling the two Event-Driven Ansible Deployments to zero for a
-moment. Automation controller, Event-Driven Ansible and automation hub report 2026.12.2. A job ran successfully;
-chat answered with streaming; the assistant’s OAuth configuration matched the platform address; the external MCP
-server through its Route passed the read-only checks for two users; three API restarts under continuous traffic
-produced no failed requests. The installer examples were accepted by the server.</p></li>
+<li><p>OpenShift (single-node lab): reinstalled over the earlier 2026.12.2 build as described above (the Subscription had
+to be recreated); the CSV reached <code class="docutils literal notranslate"><span class="pre">Succeeded</span></code> with the operators by digest and the platform reconciled without manual
+steps. Automation controller, Event-Driven Ansible and automation hub report 2026.12.2. A job ran successfully;
+chat answered with streaming; asked for the latest release on the Releases page, the assistant answered 2026.12.2;
+the assistant’s OAuth configuration matched the platform address; the external MCP server through its Route passed
+the read-only checks for two users; three API restarts under continuous traffic produced no failed requests. The
+installer examples were accepted by the server.</p></li>
 <li><p>Kubernetes (k3d lab): the five operators from the release manifests; a job and a rulebook activation that launches a
 job ran successfully; chat with streaming, the external MCP server through its Ingress and three API restarts under
 continuous traffic passed the same checks.</p></li>
+<li><p>Koios Assistant: the answer depends on the question. Asked in English for the latest release “according to the
+documentation”, it still answered 2026.12.1 from other release notes in both labs; the installed version is the one
+the platform reports.</p></li>
 </ul>
-<p>Before publishing, with the same images in the k3d lab, workload identity was turned on with <code class="docutils literal notranslate"><span class="pre">spec.feature_flags</span></code>
-only: the token issuer matched the discovery document, a job whose machine credential takes its password from Vault
-through <code class="docutils literal notranslate"><span class="pre">oidc_discovery_url</span></code> succeeded, and the same job with the previous <code class="docutils literal notranslate"><span class="pre">bound_issuer</span></code> failed with the error above.
-<code class="docutils literal notranslate"><span class="pre">init-projects</span></code> ran with a projects volume and a job synced its project there.</p>
+<p>The earlier 2026.12.2 build, with the same changes except the documentation index and the Valkey base image, was
+validated as follows:</p>
+<ul class="simple">
+<li><p>OpenShift (single-node lab): upgrade from 2026.12.1 through OLM. PostgreSQL did not fit on the node during the
+upgrade, as described above, and the platform reconciled to 2026.12.2 after scaling the two Event-Driven Ansible
+Deployments to zero for a moment. The same checks passed.</p></li>
+<li><p>Kubernetes (k3d lab): workload identity was turned on with <code class="docutils literal notranslate"><span class="pre">spec.feature_flags</span></code> only: the token issuer matched the
+discovery document, a job whose machine credential takes its password from Vault through <code class="docutils literal notranslate"><span class="pre">oidc_discovery_url</span></code>
+succeeded, and the same job with the previous <code class="docutils literal notranslate"><span class="pre">bound_issuer</span></code> failed with the error above. <code class="docutils literal notranslate"><span class="pre">init-projects</span></code> ran with a
+projects volume and a job synced its project there.</p></li>
+</ul>
 </section>
 </section>
 
