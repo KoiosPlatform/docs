@@ -221,26 +221,25 @@
 </div>
 <section id="turning-it-on">
 <span id="ag-workload-identity-enable"></span><h2><span class="section-number">16.1. </span>Turning it on<a class="headerlink" href="#turning-it-on" title="Link to this heading"></a></h2>
-<p>The feature is an install-time flag, <code class="docutils literal notranslate"><span class="pre">FEATURE_OIDC_WORKLOAD_IDENTITY_ENABLED</span></code>, that both the gateway and automation controller read. The issuer of the tokens is built from <code class="docutils literal notranslate"><span class="pre">FRONT_END_URL</span></code>, the public address of the platform. Set all three in the <code class="docutils literal notranslate"><span class="pre">KoiosPlatform</span></code> resource:</p>
+<p>The feature is an install-time flag, <code class="docutils literal notranslate"><span class="pre">FEATURE_OIDC_WORKLOAD_IDENTITY_ENABLED</span></code>, that both the gateway and automation controller read. Turn it on in the <code class="docutils literal notranslate"><span class="pre">KoiosPlatform</span></code> resource:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">feature_flags</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">FEATURE_OIDC_WORKLOAD_IDENTITY_ENABLED</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<ul>
+<li><p>The operator gives the flag to the gateway, which turns on its token endpoint, and to automation controller, which then offers the two credential types. A value you set yourself in <code class="docutils literal notranslate"><span class="pre">controller.extra_settings</span></code> takes precedence.</p></li>
+<li><p>The issuer of the tokens is built from <code class="docutils literal notranslate"><span class="pre">FRONT_END_URL</span></code>. The operator sets it to the public URL of the platform: <code class="docutils literal notranslate"><span class="pre">public_base_url</span></code> if you gave one, otherwise the host of its Route, its Ingress or LoadBalancer address, or <code class="docutils literal notranslate"><span class="pre">hostname</span></code>. A platform with no public address (<code class="docutils literal notranslate"><span class="pre">ingress_type:</span> <span class="pre">none</span></code> and a <code class="docutils literal notranslate"><span class="pre">ClusterIP</span></code> Service) only has its internal address, <code class="docutils literal notranslate"><span class="pre">http://&lt;service&gt;.&lt;namespace&gt;.svc</span></code>, and the operator does not set <code class="docutils literal notranslate"><span class="pre">FRONT_END_URL</span></code> from it: give <code class="docutils literal notranslate"><span class="pre">public_base_url</span></code>, or set <code class="docutils literal notranslate"><span class="pre">FRONT_END_URL</span></code> yourself in <code class="docutils literal notranslate"><span class="pre">spec.extra_settings</span></code>, without a trailing slash, if Vault reaches the platform at another address:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">spec</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">extra_settings</span><span class="p">:</span>
 <span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">setting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FRONT_END_URL</span>
 <span class="w">      </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://koios.example.com</span>
-<span class="w">  </span><span class="nt">controller</span><span class="p">:</span>
-<span class="w">    </span><span class="nt">extra_settings</span><span class="p">:</span>
-<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">setting</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FEATURE_OIDC_WORKLOAD_IDENTITY_ENABLED</span>
-<span class="w">        </span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">feature_flags</span></code> turns on the token endpoint of the gateway.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">controller.extra_settings</span></code> makes automation controller offer the two credential types.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">FRONT_END_URL</span></code> is the address Vault reaches the platform at, without a trailing slash. Without it, the issuer is the internal address automation controller uses to reach the gateway, which a Vault outside the cluster cannot reach.</p></li>
+</li>
 </ul>
 <p>The operator restarts the gateway and automation controller. Automation controller then copies the flag from the gateway in its periodic resource sync, every 15 minutes, and until then a job that uses an OIDC lookup ends in error. To copy it straight away, run <code class="docutils literal notranslate"><span class="pre">awx-manage</span> <span class="pre">resource_sync</span></code> in the <code class="docutils literal notranslate"><span class="pre">task</span></code> container of automation controller.</p>
-<p>To turn it off, set the flag to <code class="docutils literal notranslate"><span class="pre">false</span></code> in both places rather than deleting it: the gateway keeps the last value it was given.</p>
+<p>To turn it off, set the flag to <code class="docutils literal notranslate"><span class="pre">false</span></code> rather than deleting it: the gateway keeps the last value it was given.</p>
 <p>The gateway publishes, without authentication:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">https://koios.example.com/o/.well-known/openid-configuration</span></code>, the OpenID discovery document.</p></li>
@@ -251,18 +250,23 @@
 <section id="setting-up-hashicorp-vault">
 <span id="ag-workload-identity-vault"></span><h2><span class="section-number">16.2. </span>Setting up HashiCorp Vault<a class="headerlink" href="#setting-up-hashicorp-vault" title="Link to this heading"></a></h2>
 <p>Vault needs the JWT auth method, a role that says which jobs may log in and with which policies, and the policies themselves.</p>
-<p>Point the auth method at the key of the gateway, and bind the issuer exactly as the tokens carry it, <strong>with</strong> the trailing slash:</p>
+<p>Point the auth method at the discovery document of the gateway. The issuer of the tokens is the one the document gives, <code class="docutils literal notranslate"><span class="pre">https://koios.example.com/o</span></code>:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vault<span class="w"> </span>auth<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>jwt
 vault<span class="w"> </span>write<span class="w"> </span>auth/jwt/config<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="nv">jwks_url</span><span class="o">=</span><span class="s2">"https://koios.example.com/o/.well-known/jwks.json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="nv">jwks_ca_pem</span><span class="o">=</span>@ca.pem<span class="w"> </span><span class="se">\</span>
-<span class="w">    </span><span class="nv">bound_issuer</span><span class="o">=</span><span class="s2">"https://koios.example.com/o/"</span>
+<span class="w">    </span><span class="nv">oidc_discovery_url</span><span class="o">=</span><span class="s2">"https://koios.example.com/o"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">oidc_discovery_ca_pem</span><span class="o">=</span>@ca.pem
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">jwks_ca_pem</span></code> is the CA of the platform certificate; leave it out if the certificate comes from a public CA.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Do not use <code class="docutils literal notranslate"><span class="pre">oidc_discovery_url</span></code> for now, even though the information box of the credential form suggests it. The discovery document gives the issuer as <code class="docutils literal notranslate"><span class="pre">https://koios.example.com/o</span></code>, without the trailing slash, while the tokens carry <code class="docutils literal notranslate"><span class="pre">https://koios.example.com/o/</span></code>, and Vault turns every login down with <code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">validating</span> <span class="pre">token:</span> <span class="pre">invalid</span> <span class="pre">issuer</span> <span class="pre">(iss)</span> <span class="pre">claim</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">oidc_discovery_ca_pem</span></code> is the CA of the platform certificate; leave it out if the certificate comes from a public CA. If Vault should not read the discovery document, give the key and the issuer instead:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vault<span class="w"> </span>write<span class="w"> </span>auth/jwt/config<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">jwks_url</span><span class="o">=</span><span class="s2">"https://koios.example.com/o/.well-known/jwks.json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">jwks_ca_pem</span><span class="o">=</span>@ca.pem<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nv">bound_issuer</span><span class="o">=</span><span class="s2">"https://koios.example.com/o"</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Up to Koios Automation Platform 2026.12.1, the tokens carried the issuer with a trailing slash and, unless <code class="docutils literal notranslate"><span class="pre">FRONT_END_URL</span></code> was set, the internal address of the platform, such as <code class="docutils literal notranslate"><span class="pre">http://&lt;service&gt;.&lt;namespace&gt;.svc/o/</span></code>. After upgrading, read the issuer the platform now announces, the <code class="docutils literal notranslate"><span class="pre">issuer</span></code> field of <code class="docutils literal notranslate"><span class="pre">https://koios.example.com/o/.well-known/openid-configuration</span></code>, and write that exact value in <code class="docutils literal notranslate"><span class="pre">bound_issuer</span></code>. Until then Vault turns every login down with <code class="docutils literal notranslate"><span class="pre">error</span> <span class="pre">validating</span> <span class="pre">token:</span> <span class="pre">invalid</span> <span class="pre">issuer</span> <span class="pre">(iss)</span> <span class="pre">claim</span></code>.</p>
 </div>
 <p>Then a role. This one lets in the jobs of every job template of the organization with id <code class="docutils literal notranslate"><span class="pre">1</span></code> (<code class="docutils literal notranslate"><span class="pre">Default</span></code>):</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vault<span class="w"> </span>write<span class="w"> </span>auth/jwt/role/koios-default<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;EOF</span>
@@ -354,7 +358,7 @@ vault<span class="w"> </span>write<span class="w"> </span>auth/jwt/config<span c
 </table>
 <p>For example, the token of a run of <strong>Demo Job Template</strong> launched by <code class="docutils literal notranslate"><span class="pre">admin</span></code>:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://koios.example.com/o/"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"iss"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://koios.example.com/o"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"workload_type:aap_controller_automation_job:organization:Default:job_template:Demo Job Template"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"aud"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://vault.example.com:8200"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"aap_controller_job_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">29</span><span class="p">,</span>
